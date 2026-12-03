@@ -46,7 +46,7 @@ Use **npm** (há `package-lock.json`; instale com `npm ci`).
 
 | Variável | Uso | Default |
 |---|---|---|
-| `NEXT_PUBLIC_SITE_URL` | URL canônica (metadata, sitemap, robots) | `https://manarodizio.com.br` |
+| `NEXT_PUBLIC_SITE_URL` | URL canônica (metadata, sitemap, robots) | `https://mana-site-alpha.vercel.app` |
 
 Copie `.env.example` para `.env.local` ao mexer no canonical.
 

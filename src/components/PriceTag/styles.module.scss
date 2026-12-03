@@ -1,0 +1,44 @@
+.price {
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  font-family: var(--font-body);
+}
+
+.rotulo {
+  font-size: var(--text-label);
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--cream-faint);
+}
+
+.valor {
+  font-size: var(--text-h3);
+  font-weight: 700;
+  line-height: var(--leading-snug);
+  font-variant-numeric: tabular-nums;
+  color: var(--cream);
+}
+
+.parcela {
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--cream-dim);
+}
+
+.price[data-tom='acento'] .valor {
+  color: var(--ochre);
+}
+
+.price[data-tom='wine'] .valor {
+  color: var(--wine-light);
+}
+
+.price[data-tamanho='sm'] .valor {
+  font-size: var(--text-h4);
+}
+
+.price[data-tamanho='lg'] .valor {
+  font-size: var(--text-h2);
+}

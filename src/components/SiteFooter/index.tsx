@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import { Eyebrow } from '@/components/Eyebrow'
 import { EMPRESA, LINK_WHATSAPP, REGIOES_ATENDIDAS } from '@/data/empresa'
 import styles from './styles.module.scss'
 
@@ -23,7 +24,7 @@ export function SiteFooter() {
         </div>
 
         <nav className={styles.column} aria-label="Navegação do rodapé">
-          <h2 className={styles.columnTitle}>Navegue</h2>
+          <Eyebrow as="h2" className={styles.columnTitle}>Navegue</Eyebrow>
           <ul className={styles.list}>
             {LINKS.map((link) => (
               <li key={link.href}>
@@ -36,7 +37,7 @@ export function SiteFooter() {
         </nav>
 
         <div className={styles.column}>
-          <h2 className={styles.columnTitle}>Atendimento</h2>
+          <Eyebrow as="h2" className={styles.columnTitle}>Atendimento</Eyebrow>
           <ul className={styles.list}>
             <li>
               <a href={LINK_WHATSAPP} className={styles.link} target="_blank" rel="noopener noreferrer">
@@ -53,7 +54,7 @@ export function SiteFooter() {
         </div>
 
         <div className={styles.column}>
-          <h2 className={styles.columnTitle}>Regiões</h2>
+          <Eyebrow as="h2" className={styles.columnTitle}>Regiões</Eyebrow>
           <ul className={styles.list}>
             {REGIOES_ATENDIDAS.map((regiao) => (
               <li key={regiao.nome} className={styles.link}>

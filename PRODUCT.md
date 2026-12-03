@@ -42,11 +42,11 @@ Sucesso = a pessoa entende em menos de um minuto o que a Maná oferece, quanto c
 - Deslocamento: R$ 60 (Fortaleza/Messejana), R$ 100 (Eusébio/Caucaia)
 - Crianças de 0–4 anos não pagam; de 5–9 anos pagam metade
 - WhatsApp `(85) 99280-3884`, Instagram `@manarodizio`
+- Domínio público em uso: `https://mana-site-alpha.vercel.app` (decisão do Lucas em PAMP-324); `manarodizio.com.br` segue como plano
 - Cidade: Fortaleza, CE
 
 **Deliberately undecided:**
 - Endereço completo, CNPJ e e-mail de contato — não informados até hoje
-- Domínio final: `manarodizio.com.br` está reservado como plano, mas o domínio em uso ainda não foi confirmado
 - Galeria de fotos: hoje há 3 fotos de pizza; a marca não forneceu fotos oficiais dos eventos
 
 ## Brand Commitments

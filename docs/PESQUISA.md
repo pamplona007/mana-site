@@ -13,6 +13,7 @@ Todo dado do site sai daqui ou de `src/data/`. Este documento é a origem das de
 | Desconto à vista, parcelas, validade, sinal | `mana-orcamentos` → `precos.ts` + `PRODUCT.md` + `docs/REGRAS-DE-NEGOCIO.md` | 15%, 10x, 48h, 30% |
 | Multiplicador de crianças | `mana-orcamentos` → `PRODUCT.md` (PAMP-274) | 0-4 anos grátis, 5-9 anos metade |
 | Telefone, WhatsApp, Instagram, cidade | `mana-orcamentos` → `CONFIG_DEFAULT.empresa` | (85) 99280-3884, @manarodizio, Fortaleza/CE |
+| Domínio público em uso | Decisão do Lucas registrada em PAMP-324 | `https://mana-site-alpha.vercel.app` (o `manarodizio.com.br` segue como plano) |
 | Paleta, tipografia, logo | `mana-orcamentos` → `src/styles/tokens.scss`, `public/` | ver `docs/BRAND.md` |
 | Tagline | `mana-orcamentos` → `PRODUCT.md` (Brand Commitments) | "Pizzas de longa maturação - fermentação a frio" |
 | Regras comerciais | `mana-orcamentos` → `docs/REGRAS-DE-NEGOCIO.md` | — |
@@ -37,7 +38,6 @@ O site **espelha** o app de orçamentos. Se um preço mudar lá, muda aqui — e
 |---|---|
 | Endereço completo da loja/cozinha | Exibir apenas "Fortaleza, CE" e as regiões atendidas |
 | CNPJ / e-mail de contato | Não exibir campo; o contato é WhatsApp |
-| Domínio final em uso | `manarodizio.com.br` é o plano; confirmar antes de imprimir em rodapé |
 | Depoimentos de clientes | **Não existe.** Nenhuma seção de depoimento no epic 1 |
 | Número de clientes atendidos / anos de mercado / prêmios | **Não existe.** Não usar "referência em Fortaleza", "há X anos" |
 | Ranking de sabores mais pedidos | **Não existe.** O cardápio lista sabores, não um ranking |
@@ -49,14 +49,13 @@ Se uma página ficar curta por causa dessas lacunas, **ela fica curta**. Encher 
 
 ## Perguntas abertas para o Lucas
 
-1. O domínio final é `manarodizio.com.br`? Já está apontando para a Vercel?
-2. Existe endereço da cozinha para exibir na página de contato?
-3. Queremos um e-mail de contato além do WhatsApp (ex.: `contato@manarodizio.com.br`)?
-4. As fotos dos 3 pizzas podem ser usadas publicamente? São fotos próprias ou de banco/stock?
-5. Existe logo em SVG ou em alta resolução, e um favicon quadrado?
-6. Há mais fotos reais (da massa, do forno, de eventos) para a galeria?
-7. O cardápio do site deve ser o mesmo do app, ou o site mostra uma versão enxuta e o app a completa?
-8. O site deve exibir preços, or only "consulte"? (Recomendação: exibir — transparência de preço converte nesse tipo de negócio local.)
+1. Existe endereço da cozinha para exibir na página de contato?
+2. Queremos um e-mail de contato além do WhatsApp (ex.: `contato@manarodizio.com.br`)?
+3. As fotos dos 3 pizzas podem ser usadas publicamente? São fotos próprias ou de banco/stock?
+4. Existe logo em SVG ou em alta resolução, e um favicon quadrado?
+5. Há mais fotos reais (da massa, do forno, de eventos) para a galeria?
+6. O cardápio do site deve ser o mesmo do app, ou o site mostra uma versão enxuta e o app a completa?
+7. O site deve exibir preços, or only "consulte"? (Recomendação: exibir — transparência de preço converte nesse tipo de negócio local.)
 
 ## Como usar este documento
 

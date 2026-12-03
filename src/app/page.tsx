@@ -1,23 +1,25 @@
-import Link from 'next/link'
+import { Button } from '@/components/Button'
+import { Section } from '@/components/Section'
 import { EMPRESA, LINK_WHATSAPP } from '@/data/empresa'
-import styles from './styles.module.scss'
 
 export default function HomePage() {
   return (
-    <>
-      <section className={styles.hero}>
-        <p className={styles.eyebrow}>{EMPRESA.assinatura}</p>
-        <h1 className={styles.title}>{EMPRESA.tagline}</h1>
-        <p className={styles.lead}>{EMPRESA.descricao}</p>
-        <div className={styles.actions}>
-          <a href={LINK_WHATSAPP} className={styles.primaryCta} target="_blank" rel="noopener noreferrer">
+    <Section
+      variante="hero"
+      nivelTitulo={1}
+      eyebrow={EMPRESA.assinatura}
+      titulo={EMPRESA.tagline}
+      descricao={EMPRESA.descricao}
+      acoes={
+        <>
+          <Button href={LINK_WHATSAPP} variant="primary" size="lg">
             Orçar pelo WhatsApp
-          </a>
-          <Link href="/cardapio" className={styles.secondaryCta}>
+          </Button>
+          <Button href="/cardapio" variant="secondary" size="lg">
             Ver cardápio
-          </Link>
-        </div>
-      </section>
-    </>
+          </Button>
+        </>
+      }
+    />
   )
 }
