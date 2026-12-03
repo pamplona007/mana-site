@@ -1,25 +1,29 @@
-import { Button } from '@/components/Button'
-import { Section } from '@/components/Section'
-import { EMPRESA, LINK_WHATSAPP } from '@/data/empresa'
+import type { Metadata } from 'next'
+import {
+  ComoFunciona,
+  CtaFinal,
+  FaixaDeFotos,
+  HomeHero,
+  PlanosDestaque,
+  ProvaDeValor,
+} from '@/components'
+import { EMPRESA } from '@/data/empresa'
+
+export const metadata: Metadata = {
+  title: 'Rodízio de pizza em casa e em eventos',
+  description: `${EMPRESA.assinatura} com pizzas de longa maturação e fermentação à frio, na sua casa ou no seu evento em ${EMPRESA.cidade} e região.`,
+  alternates: { canonical: '/' },
+}
 
 export default function HomePage() {
   return (
-    <Section
-      variante="hero"
-      nivelTitulo={1}
-      eyebrow={EMPRESA.assinatura}
-      titulo={EMPRESA.tagline}
-      descricao={EMPRESA.descricao}
-      acoes={
-        <>
-          <Button href={LINK_WHATSAPP} variant="primary" size="lg">
-            Orçar pelo WhatsApp
-          </Button>
-          <Button href="/cardapio" variant="secondary" size="lg">
-            Ver cardápio
-          </Button>
-        </>
-      }
-    />
+    <>
+      <HomeHero />
+      <ProvaDeValor />
+      <PlanosDestaque />
+      <FaixaDeFotos />
+      <ComoFunciona />
+      <CtaFinal />
+    </>
   )
 }

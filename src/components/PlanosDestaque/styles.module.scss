@@ -1,0 +1,129 @@
+.grid {
+  display: grid;
+  grid-template-columns: 1.18fr repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--space-4);
+}
+
+.slot {
+  display: flex;
+}
+
+.slot .card {
+  flex: 1;
+  gap: var(--space-2);
+  padding: var(--space-5);
+}
+
+.cardDestaque {
+  background:
+    linear-gradient(180deg, var(--wine-veil) 0%, transparent 55%),
+    var(--coal);
+  border-color: var(--wine);
+  box-shadow: var(--shadow-wine-glow);
+}
+
+@media (min-width: 1101px) {
+  /* Assinatura da marca: Premium 1,4× mais alto, mesmo topo, os outros
+     três cards iguais entre si e encostando na mesma base. */
+  .cardDestaque {
+    block-size: 36.4rem;
+  }
+
+  .cardSecundario {
+    block-size: 26rem;
+  }
+}
+
+.selo {
+  position: absolute;
+  top: calc(var(--space-4) * -1);
+  left: var(--space-5);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--wine);
+  color: var(--cream);
+  font-size: var(--text-label);
+  font-weight: 700;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  box-shadow: var(--shadow-md);
+}
+
+.cabecalho {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.nome {
+  font-size: var(--text-h3);
+  line-height: var(--leading-snug);
+  color: var(--cream);
+}
+
+.descricao {
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--cream-dim);
+}
+
+.inclui {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.incluiItem {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+  color: var(--cream-dim);
+}
+
+.check {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--ochre);
+}
+
+.precos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-3);
+  margin-top: auto;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--coal-3);
+}
+
+@media (max-width: 1100px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cardDestaque {
+    min-height: 26rem;
+  }
+
+  .cardSecundario {
+    min-height: 20rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cardDestaque,
+  .cardSecundario {
+    min-height: 0;
+  }
+
+  .selo {
+    top: calc(var(--space-3) * -1);
+  }
+}
