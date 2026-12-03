@@ -1,0 +1,81 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: color-mix(in srgb, var(--espresso) 92%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--coal-3);
+}
+
+.inner {
+  max-width: var(--container-wide);
+  margin: 0 auto;
+  padding: 0 var(--container-pad);
+  min-height: var(--header-height);
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-shrink: 0;
+}
+
+.logo {
+  width: 40px;
+  height: auto;
+}
+
+.brandName {
+  font-family: var(--font-display);
+  font-size: var(--text-h4);
+  letter-spacing: -0.01em;
+}
+
+.nav {
+  margin-left: auto;
+}
+
+.navList {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+}
+
+.navLink {
+  font-size: var(--text-sm);
+  color: var(--cream-dim);
+  transition: color var(--dur-fast) var(--ease-out);
+
+  &:hover {
+    color: var(--cream);
+  }
+}
+
+.cta {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-pill);
+  background: var(--rust);
+  color: var(--cream);
+  white-space: nowrap;
+  transition: background var(--dur-fast) var(--ease-out);
+
+  &:hover {
+    background: var(--rust-glow);
+  }
+}
+
+@media (max-width: 900px) {
+  .nav {
+    display: none;
+  }
+
+  .cta {
+    margin-left: auto;
+  }
+}

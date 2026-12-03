@@ -1,0 +1,37 @@
+/**
+ * Dados da empresa: fonte única de verdade para nome, contato e canais.
+ * Tudo aqui vem do que já é usado no app de Orçamentos (mana-orcamentos),
+ * em `src/types/config.ts` → `CONFIG_DEFAULT.empresa`. Nada é inventado:
+ * campo vazio significa "ainda não informado" e a UI deve ocultar ou
+ * pedir a informação, nunca preencher com valor fictício.
+ */
+
+export const EMPRESA = {
+  nome: 'Maná Pizzas & Eventos',
+  nomeFantasia: 'Maná Pizzas & Eventos',
+  assinatura: 'Rodízio em casa',
+  tagline: 'Pizzas de longa maturação — fermentação à frio',
+  descricao:
+    'Rodízio de pizza de longa maturação, com fermentação à frio, servido na sua casa ou no seu evento em Fortaleza e região.',
+  telefone: '(85) 99280-3884',
+  whatsapp: '(85) 99280-3884',
+  instagram: '@manarodizio',
+  instagramUrl: 'https://instagram.com/manarodizio',
+  site: 'manarodizio.com.br',
+  endereco: 'Fortaleza, CE',
+  cidade: 'Fortaleza',
+  estado: 'CE',
+  email: '',
+  cnpj: '',
+} as const
+
+/** Área atendida com deslocamento incluso, por região. */
+export const REGIOES_ATENDIDAS = [
+  { nome: 'Fortaleza e Messejana', deslocamento: 60 },
+  { nome: 'Eusébio e Caucaia', deslocamento: 100 },
+] as const
+
+export const LINK_WHATSAPP =
+  `https://wa.me/5585992803884?text=${encodeURIComponent(
+    'Olá! Vim pelo site da Maná Pizzas & Eventos. Quero um orçamento.',
+  )}`

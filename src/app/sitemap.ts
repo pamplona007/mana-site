@@ -1,0 +1,14 @@
+import type { MetadataRoute } from 'next'
+
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://manarodizio.com.br'
+
+/**
+ * Cada rota é adicionada aqui no mesmo PR que a cria.
+ * Regra do epic: nunca publicar no sitemap uma URL que responda 404.
+ */
+export default function sitemap(): MetadataRoute.Sitemap {
+  const agora = new Date()
+  return [
+    { url: `${SITE_URL}/`, lastModified: agora, changeFrequency: 'monthly', priority: 1 },
+  ]
+}
