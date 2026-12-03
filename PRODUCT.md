@@ -36,7 +36,7 @@ Sucesso = a pessoa entende em menos de um minuto o que a Maná oferece, quanto c
 **Confirmado:**
 - 4 planos de rodízio: Premium com bebida, Livre com bebida, Livre sem bebida, Pizzas por unidade
 - Preços de tabela: 117,60 / 66,00 / 58,80 / 78,50 por pessoa (parcelado em 10x); à vista, 15% menos
-- Cardápio com 33 sabores: 20 salgados, 6 doces, 7 premium
+- Cardápio com 35 sabores: 21 salgados, 6 doces, 8 premium
 - "Ilha de pizzas" — serviço de pizzas por unidade com estrutura de barraca para eventos (R$ 35/pizza)
 - Adicional de entrada R$ 350; cento extra de salgado R$ 75
 - Deslocamento: R$ 60 (Fortaleza/Messejana), R$ 100 (Eusébio/Caucaia)

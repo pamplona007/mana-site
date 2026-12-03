@@ -7,7 +7,7 @@ Epic 1 do projeto **Maná Site**: site institucional da Maná Pizzas & Eventos, 
 | Rota | Página | Conteúdo | Fonte dos dados |
 |---|---|---|---|
 | `/` | Home | Hero, promessa de valor, planos em destaque, chamada para o cardápio, CTA WhatsApp | `empresa.ts`, `planos.ts` |
-| `/cardapio` | Cardápio | 33 sabores em 3 categorias (salgadas, doces, premium) | `cardapio.ts` |
+| `/cardapio` | Cardápio | 35 sabores em 3 categorias (21 salgadas, 6 doces, 8 premium) | `cardapio.ts` |
 | `/planos` | Planos | Os 4 planos de rodízio com preço à vista e parcelado, condições | `planos.ts` |
 | `/eventos` | Eventos | A Ilha de pizzas, barraca, estrutura de equipe, deslocamento, área atendida | `planos.ts` (`PRECOS_ILHA`), `empresa.ts` |
 | `/sobre` | Sobre | A marca, a fermentação a frio, o que a Maná é | `empresa.ts` + `docs/PESQUISA.md` |

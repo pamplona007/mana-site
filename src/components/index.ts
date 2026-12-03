@@ -1,5 +1,6 @@
 export { Button } from './Button'
 export { Card } from './Card'
+export { CardapioCategorias } from './CardapioCategorias'
 export { ComoFunciona } from './ComoFunciona'
 export { Container } from './Container'
 export { CtaFinal } from './CtaFinal'

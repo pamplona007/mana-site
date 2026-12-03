@@ -6,7 +6,7 @@ Todo dado do site sai daqui ou de `src/data/`. Este documento é a origem das de
 
 | Dado | Fonte | Como verificar |
 |---|---|---|
-| Cardápio (33 sabores, 3 categorias) | `mana-orcamentos` → `src/services/cardapio.ts` | `SABORES` |
+| Cardápio (35 sabores, 3 categorias) | `mana-orcamentos` → `src/services/cardapio.ts` | `SABORES` (21 salgadas / 6 doces / 8 premium) |
 | Preços dos 4 planos | `mana-orcamentos` → `src/services/precos.ts` → `PRECOS_PLANOS` | 117,60 / 66,00 / 58,80 / 78,50 (parcelado) |
 | Preços da Ilha (itens, barraca, pacotes) | `mana-orcamentos` → `PRECOS_ILHA` | pizza R$ 35, barraca 50/80/120 = 650/900/1200 |
 | Deslocamento por região | `mana-orcamentos` → `PRECOS_ILHA.deslocamento` + `REGIOES_ATENDIDAS` | Fortaleza/Messejana R$ 60, Eusébio/Caucaia R$ 100 |
