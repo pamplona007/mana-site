@@ -1,0 +1,258 @@
+.grid {
+  display: grid;
+  grid-template-columns: 1.18fr repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--space-4);
+}
+
+.slot {
+  display: flex;
+}
+
+.slot .card {
+  flex: 1;
+  gap: var(--space-2);
+  padding: var(--space-5);
+}
+
+.cardDestaque {
+  background:
+    linear-gradient(180deg, var(--wine-veil) 0%, transparent 55%),
+    var(--coal);
+  border-color: var(--wine);
+  box-shadow: var(--shadow-wine-glow);
+}
+
+@media (min-width: 1101px) {
+  /* Assinatura da marca: Premium 1,4× mais alto, mesmo topo, os outros
+     três cards iguais entre si e encostando na mesma base. */
+  .cardDestaque {
+    block-size: 36.4rem;
+  }
+
+  .cardSecundario {
+    block-size: 26rem;
+  }
+}
+
+.selo {
+  position: absolute;
+  top: calc(var(--space-4) * -1);
+  left: var(--space-5);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--wine);
+  color: var(--cream);
+  font-size: var(--text-label);
+  font-weight: 700;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  box-shadow: var(--shadow-md);
+}
+
+.cabecalho {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.nome {
+  font-size: var(--text-h3);
+  line-height: var(--leading-snug);
+  color: var(--cream);
+}
+
+.descricao {
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--cream-dim);
+}
+
+.inclui {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.incluiItem {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+  color: var(--cream-dim);
+}
+
+.check {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--ochre);
+}
+
+.precos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-3);
+  margin-top: auto;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--coal-3);
+}
+
+@media (max-width: 1100px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cardDestaque {
+    min-height: 26rem;
+  }
+
+  .cardSecundario {
+    min-height: 20rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cardDestaque,
+  .cardSecundario {
+    min-height: 0;
+  }
+
+  .selo {
+    top: calc(var(--space-3) * -1);
+  }
+}
+
+/* ── Versão detalhada (página /planos) ─────────────────────────────── */
+
+.porque {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.porqueTitulo {
+  font-size: var(--text-h4);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--ochre);
+}
+
+.porqueLista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.porqueItem {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+  color: var(--cream-dim);
+}
+
+.porqueTexto {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.porqueDestaque {
+  font-weight: 600;
+  color: var(--cream);
+}
+
+.grid[data-detalhado='true'] .precos {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.economia {
+  font-size: var(--text-xs);
+  line-height: var(--leading-snug);
+  color: var(--cream-dim);
+
+  strong {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--ochre);
+  }
+}
+
+@media (min-width: 1101px) {
+  /* Mesma assinatura da home, com folga para a lista expandida:
+     o Premium segue 1,4× mais alto (43,4rem = 31rem × 1,4). */
+  .grid[data-detalhado='true'] .cardDestaque {
+    block-size: auto;
+    min-height: 43.4rem;
+  }
+
+  .grid[data-detalhado='true'] .cardSecundario {
+    block-size: auto;
+    min-height: 31rem;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1100px) {
+  .grid[data-detalhado='true'] {
+    align-items: stretch;
+  }
+
+  /* Em duas colunas o Premium abre a grade em largura total, com a lista
+     em duas colunas; o plano por unidade fecha a grade também inteiro. */
+  .grid[data-detalhado='true'] .slot:first-child,
+  .grid[data-detalhado='true'] .slot:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .grid[data-detalhado='true'] .porqueLista {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4) var(--space-5);
+  }
+
+  .grid[data-detalhado='true'] .cardDestaque,
+  .grid[data-detalhado='true'] .cardSecundario {
+    min-height: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Entrada por card (fade + 8px), em cascata curta. Só no carregamento. */
+  .grid[data-detalhado='true'] .slot {
+    animation: entrar var(--dur-base) var(--ease-out) both;
+  }
+
+  .grid[data-detalhado='true'] .slot:nth-child(2) {
+    animation-delay: 60ms;
+  }
+
+  .grid[data-detalhado='true'] .slot:nth-child(3) {
+    animation-delay: 120ms;
+  }
+
+  .grid[data-detalhado='true'] .slot:nth-child(4) {
+    animation-delay: 180ms;
+  }
+}
+
+@keyframes entrar {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
