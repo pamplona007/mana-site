@@ -1,0 +1,220 @@
+.categorias {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.abas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  background: var(--espresso);
+  border: 1px solid var(--coal-3);
+  border-radius: var(--radius-pill);
+  width: fit-content;
+  max-width: 100%;
+}
+
+.aba {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--cream-dim);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+
+  &:hover {
+    background: var(--coal-2);
+    color: var(--cream);
+  }
+}
+
+.aba[aria-selected='true'] {
+  background: var(--rust);
+  border-color: var(--rust);
+  color: var(--cream);
+}
+
+.abaIcone {
+  flex-shrink: 0;
+}
+
+.contagem {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.6em;
+  padding: 0 var(--space-1);
+  border-radius: var(--radius-pill);
+  background: var(--coal-3);
+  color: var(--cream-dim);
+  font-size: var(--text-label);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  line-height: 1.6;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+.aba[aria-selected='true'] .contagem {
+  background: var(--ink-veil);
+  color: var(--cream);
+}
+
+.painel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.painel[hidden] {
+  display: none;
+}
+
+.painel:focus-visible {
+  outline-offset: var(--space-2);
+}
+
+.gradeCategorias {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--space-4);
+}
+
+.bloco {
+  gap: var(--space-5);
+  padding: var(--space-6);
+}
+
+.bloco[data-destaque='true'] {
+  background:
+    linear-gradient(180deg, var(--wine-veil) 0%, transparent 52%),
+    var(--coal);
+}
+
+.blocoCabecalho {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.selo {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--wine);
+  color: var(--cream);
+  font-size: var(--text-label);
+  font-weight: 700;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  box-shadow: var(--shadow-md);
+}
+
+.blocoTitulo {
+  font-size: var(--text-h2);
+  color: var(--cream);
+}
+
+.blocoDescricao {
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--cream-dim);
+}
+
+.premiumNota {
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--wine);
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--cream);
+}
+
+.lista {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 var(--space-5);
+}
+
+.sabor {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  padding-block: var(--space-3);
+  border-top: 1px solid var(--hairline-cream);
+}
+
+.marca {
+  flex-shrink: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 1px;
+  background: var(--ochre);
+  transform: translateY(-2px) rotate(45deg);
+}
+
+.bloco[data-destaque='true'] .marca {
+  background: var(--wine-light);
+}
+
+.saborNome {
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+  color: var(--cream);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 1100px) {
+  .gradeCategorias {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .abas {
+    width: 100%;
+  }
+
+  .aba {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+
+  .gradeCategorias {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 460px) {
+  .lista {
+    grid-template-columns: 1fr;
+  }
+}
