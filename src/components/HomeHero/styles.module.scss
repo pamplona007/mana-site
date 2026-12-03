@@ -1,0 +1,125 @@
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding-block: var(--space-10) var(--space-9);
+  isolation: isolate;
+}
+
+.atmosphere {
+  position: absolute;
+  inset: -20% -10% auto;
+  height: 120%;
+  z-index: -1;
+  background:
+    radial-gradient(60% 55% at 78% 18%, var(--wine-veil) 0%, transparent 62%),
+    radial-gradient(50% 45% at 6% 8%, var(--rust-wash) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  align-items: center;
+  gap: clamp(var(--space-6), 5vw, var(--space-9));
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  max-width: 40rem;
+}
+
+.title {
+  margin: 0;
+  font-size: var(--text-display-xl);
+  line-height: var(--leading-tight);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.lead {
+  max-width: 46ch;
+  font-size: var(--text-body-lg);
+  line-height: var(--leading-relaxed);
+  color: var(--cream-dim);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.note {
+  max-width: 44ch;
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--cream-faint);
+}
+
+.media {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.frame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--coal-3);
+  box-shadow: var(--shadow-wine-glow);
+}
+
+.frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 55%, var(--scrim-image) 100%);
+  pointer-events: none;
+}
+
+.image {
+  object-fit: cover;
+}
+
+.caption {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--text-sm);
+  color: var(--cream-dim);
+  text-align: right;
+}
+
+@media (max-width: 900px) {
+  .inner {
+    grid-template-columns: 1fr;
+    gap: var(--space-7);
+  }
+
+  .media {
+    order: -1;
+  }
+
+  .frame {
+    aspect-ratio: 16 / 11;
+  }
+
+  .caption {
+    text-align: left;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    padding-block: var(--space-8) var(--space-7);
+  }
+
+  .title {
+    font-size: var(--text-display);
+  }
+}

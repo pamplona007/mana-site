@@ -12,7 +12,7 @@
   --coal-3: #382a1f;     // dividers on coal
   --cream: #f5e9d7;      // foreground principal: quente, não branco
   --cream-dim: #c9b89a;  // foreground secundário
-  --cream-faint: #8a7b65; // foreground terciário (labels tracked)
+  --cream-faint: #9a8b74; // foreground terciário — >= 5,1:1 sobre --coal (AA)
 
   --rust: #b5471b;       // CTA primário, acentos
   --rust-glow: #d85a22;  // hover/active
@@ -35,6 +35,8 @@
   --wine-veil: rgba(107, 31, 42, 0.42);
   --ochre-veil: rgba(212, 162, 74, 0.18);
   --ochre-veil-soft: rgba(212, 162, 74, 0.04);
+  --scrim-image: rgba(14, 11, 8, 0.55);   // véu sobre foto para texto/fechamento
+  --hairline-cream: rgba(245, 233, 215, 0.04); // filete sutil sobre superfícies escuras
 
   // ── Spacing (4px baseline) ───────────────────────────────────────────
   --space-1: 4px;
