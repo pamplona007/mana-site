@@ -21,15 +21,18 @@ Tokens em `src/styles/tokens.scss`. **Nunca escreva hex solto na UI** — use `v
 | `--coal-3` | `#382A1F` | Divisores |
 | `--cream` | `#F5E9D7` | Texto principal (quente, **não** branco puro) |
 | `--cream-dim` | `#C9B89A` | Texto secundário |
-| `--cream-faint` | `#8A7B65` | Rótulos pequenos (tracked) |
+| `--cream-faint` | `#9A8B74` | Rótulos pequenos (tracked) — ≥ 5,1:1 sobre `--coal` (AA) |
 | `--rust` | `#B5471B` | **CTA primário** — a cor da ação |
 | `--rust-glow` | `#D85A22` | Hover do CTA |
 | `--wine` | `#6B1F2A` | Marca, selo, destaque de plano |
 | `--wine-glow` | `#8B2A37` | Hover wine |
+| `--wine-light` | `#C98B93` | Texto wine sobre `--coal` (≥ 6:1, AA) |
 | `--ochre` | `#D4A24A` | Acentos secundários, ícones, foco, logo |
 | `--truffle` | `#3D2A1E` | Gradientes, sombras |
 | `--flame` | `#FF6B35` | Energia alta — uso parcimonioso |
 | `--success` | `#6B8E4E` | Confirmação |
+
+**`--cream-faint` e contraste AA.** O valor foi ajustado para `#9A8B74` na revisão da home (achado F1 do PR #2). Sobre a superfície `--coal` (`#221913`) usada nos cards da home, o contraste é de **5,19:1** (antes, 4,19:1), passando WCAG AA para os rótulos de 11px (`--text-label`) do `PriceTag` e do `Eyebrow`. O valor mais claro é o que passa — não reverter.
 
 ### Regras de papel
 
