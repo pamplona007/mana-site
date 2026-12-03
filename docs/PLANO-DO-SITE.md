@@ -64,4 +64,4 @@ O formulário de `/contato` **não envia nada**: ele monta a mensagem e abre o W
 - Backend, CMS, blog, área do cliente, login
 - Formulário que grava dados (o de `/contato` só monta a mensagem do WhatsApp)
 - Analytics, pixel de Meta, Google Tag Manager (podem entrar em epic 2)
-- Domínio final (depende de confirmação do Lucas)
+- Domínio próprio `manarodizio.com.br` (plano); hoje o site público usa `https://mana-site-alpha.vercel.app`

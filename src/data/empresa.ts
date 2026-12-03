@@ -17,7 +17,9 @@ export const EMPRESA = {
   whatsapp: '(85) 99280-3884',
   instagram: '@manarodizio',
   instagramUrl: 'https://instagram.com/manarodizio',
-  site: 'manarodizio.com.br',
+  // Domínio público em uso (decisão do Lucas em PAMP-324).
+  // manarodizio.com.br segue reservado como plano, ainda sem apontamento.
+  site: 'mana-site-alpha.vercel.app',
   endereco: 'Fortaleza, CE',
   cidade: 'Fortaleza',
   estado: 'CE',

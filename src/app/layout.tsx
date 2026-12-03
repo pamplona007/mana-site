@@ -4,7 +4,7 @@ import { SiteFooter } from '@/components/SiteFooter'
 import { SiteHeader } from '@/components/SiteHeader'
 import '@/styles/global.scss'
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://manarodizio.com.br'
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://mana-site-alpha.vercel.app'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

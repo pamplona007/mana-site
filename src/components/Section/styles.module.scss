@@ -1,0 +1,71 @@
+.section {
+  padding-block: var(--space-9);
+}
+
+.section[data-tom='profundo'] {
+  background: var(--espresso-deep);
+  border-block: 1px solid var(--coal-3);
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-7);
+}
+
+.cabecalho {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: 62ch;
+}
+
+.titulo {
+  font-size: var(--text-h1);
+  color: var(--cream);
+}
+
+.descricao {
+  font-size: var(--text-body-lg);
+  line-height: var(--leading-relaxed);
+  color: var(--cream-dim);
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.section[data-variante='hero'] {
+  padding-block: var(--space-10) var(--space-9);
+}
+
+.section[data-variante='hero'] .inner {
+  gap: var(--space-6);
+}
+
+.section[data-variante='hero'] .cabecalho {
+  gap: var(--space-5);
+  max-width: 68ch;
+}
+
+.section[data-variante='hero'] .titulo {
+  font-size: var(--text-display);
+  max-width: 18ch;
+}
+
+.section[data-variante='hero'] .descricao {
+  max-width: 56ch;
+}
+
+@media (max-width: 640px) {
+  .section {
+    padding-block: var(--space-8);
+  }
+
+  .section[data-variante='hero'] {
+    padding-block: var(--space-9) var(--space-8);
+  }
+}

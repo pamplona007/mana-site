@@ -1,0 +1,14 @@
+.eyebrow {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--text-label);
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
+  line-height: var(--leading-snug);
+  text-transform: uppercase;
+  color: var(--cream-faint);
+}
+
+.eyebrow[data-tom='acento'] {
+  color: var(--ochre);
+}
