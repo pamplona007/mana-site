@@ -62,6 +62,17 @@ Estes valores aparecem em rascunhos do brief, mas não estão confirmados aqui n
 | Deslocamento incluso até 25 km e as regiões cobradas à parte | `PRODUCT.md` e `src/data/planos.ts`: "incluso até 25 km"; Fortaleza/Messejana (R$ 60) e Eusébio/Caucaia (R$ 100) com cobrança à parte, uma vez por evento. A página usa essa redação e **não** interpreta como as duas regras se combinam, nem afirma que a área atendida acaba nos 25 km. Se o Lucas esclarecer, ajustar aqui e na página (PAMP-324). |
 | Preço "por pessoa" em Pizzas por unidade | `PRODUCT.md` lista os quatro como "por pessoa", mas a descrição do plano diz "cobrança por unidade". A página só diz "por pessoa" nos três rodízios. |
 
+## Pendências da página /eventos (não publicadas)
+
+| Item | Situação |
+|---|---|
+| Lista de convidados enviada pelo WhatsApp | O brief do estágio 5 cita essa etapa no fluxo, mas o processo não está registrado neste documento nem no app de orçamentos. A página descreve só o que está confirmado (orçamento, montagem da barraca e serviço por unidade) e **não** promete envio de lista. Confirmar com o Lucas antes de publicar. |
+| Foto oficial de barraca montada / de evento | Não existe. A página usa uma ilustração de linha, rotulada como ilustração, e não usa banco de imagens nem imagem gerada apresentada como foto. |
+| Entrada de R$ 350,00 | O valor está em `PRECOS_ILHA.itens.entrada` e a página o mostra como item à parte. O que a entrada inclui não está documentado. |
+| Mínimo de 20 convidados na bebida livre | O dado confirma "mínimo de 20 convidados" e "piso de R$ 300,00". A página trata o mínimo como **mínimo para contratar**: o simulador não cota valor abaixo de 20 convidados, e o texto explica que o piso domina até 37. Se a regra for "mínimo de convidados cobrados", a copy muda (o piso já cobre esse caso). Confirmar com o Lucas (PAMP-324). |
+| Composição dos pacotes | `PACOTES_ILHA[].descricao` veio do espelho de `mana-orcamentos` e está em `main`, mas a composição ("bandeja de salgados e lanches", "açaí em copos ou potes") não está registrada neste documento. A página publica as descrições; confirmar com o Lucas e, se não confirmar, mostrar só nome e preço. |
+| Descrições da equipe | A página mostra apenas função e preço (pizzaiolo, ajudante, garçom). Nenhuma descrição de responsabilidade foi publicada, porque não há fonte. |
+
 ## Perguntas abertas para o Lucas
 
 1. Existe endereço da cozinha para exibir na página de contato?
@@ -71,6 +82,9 @@ Estes valores aparecem em rascunhos do brief, mas não estão confirmados aqui n
 5. Há mais fotos reais (da massa, do forno, de eventos) para a galeria?
 6. O cardápio do site deve ser o mesmo do app, ou o site mostra uma versão enxuta e o app a completa?
 7. O site deve exibir preços, or only "consulte"? (Recomendação: exibir — transparência de preço converte nesse tipo de negócio local.)
+8. O fluxo de um evento com a Ilha inclui o cliente enviar a lista de convidados pelo WhatsApp? A página `/eventos` não publica essa etapa até a confirmação.
+9. O mínimo de 20 convidados da bebida livre é mínimo para contratar (não cotamos abaixo) ou mínimo de convidados cobrados? A página hoje não cota abaixo de 20 e explica que o piso domina até 37.
+10. A composição dos pacotes (Lanchinhos Maná, Açaí Essencial e Açaí Premium) é a que está em `src/data/planos.ts`? A página publica essas descrições até a confirmação.
 
 ## Como usar este documento
 

@@ -1,0 +1,117 @@
+.caixa {
+  gap: var(--space-5);
+  align-self: stretch;
+  background:
+    linear-gradient(180deg, var(--wine-veil) 0%, transparent 58%),
+    var(--coal);
+  border-color: var(--wine);
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.rotulo {
+  font-size: var(--text-label);
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
+  line-height: var(--leading-snug);
+  text-transform: uppercase;
+  color: var(--cream-faint);
+}
+
+.controle {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr) 2.75rem;
+  gap: var(--space-2);
+  align-items: stretch;
+}
+
+.passo {
+  display: grid;
+  place-items: center;
+  min-height: 3rem;
+  padding: 0;
+  border: 1px solid var(--coal-3);
+  border-radius: var(--radius-md);
+  background: var(--coal-2);
+  color: var(--cream);
+  cursor: pointer;
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+.input {
+  width: 100%;
+  min-width: 0;
+  min-height: 3rem;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--coal-3);
+  border-radius: var(--radius-md);
+  background: var(--espresso);
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: var(--text-h2);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  text-align: center;
+  appearance: textfield;
+}
+
+.input::-webkit-inner-spin-button,
+.input::-webkit-outer-spin-button {
+  margin: 0;
+  appearance: none;
+}
+
+.resultado {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--coal-3);
+}
+
+.resultadoRotulo {
+  font-size: var(--text-label);
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--cream-faint);
+}
+
+.resultadoValor {
+  font-family: var(--font-display);
+  font-size: var(--text-display);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  letter-spacing: var(--tracking-display);
+  line-height: 1;
+  color: var(--ochre);
+}
+
+.resultadoValor[data-vazio='true'] {
+  color: var(--cream-faint);
+}
+
+.resultadoDetalhe {
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+  color: var(--cream-dim);
+}
+
+.nota {
+  font-size: var(--text-xs);
+  line-height: var(--leading-normal);
+  color: var(--cream-faint);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .passo:hover {
+    border-color: var(--ochre);
+    color: var(--ochre);
+  }
+}

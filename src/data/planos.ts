@@ -181,6 +181,69 @@ export const PRECOS_ILHA = {
   },
 } as const
 
+/** Barracas da Ilha: capacidade de convidados e valor da estrutura montada no local. */
+export const BARRACAS_ILHA = [
+  { convidados: 50, preco: PRECOS_ILHA.itens.barraca50 },
+  { convidados: 80, preco: PRECOS_ILHA.itens.barraca80 },
+  { convidados: 120, preco: PRECOS_ILHA.itens.barraca120 },
+] as const
+
+export type FuncaoEquipe = {
+  id: 'pizzaiolo' | 'ajudante' | 'garcom'
+  funcao: string
+  preco: number
+}
+
+/** Equipe opcional da Ilha, cobrada por função. */
+export const EQUIPE_ILHA: readonly FuncaoEquipe[] = [
+  {
+    id: 'pizzaiolo',
+    funcao: 'Pizzaiolo',
+    preco: PRECOS_ILHA.itens.pizzaiolo,
+  },
+  {
+    id: 'ajudante',
+    funcao: 'Ajudante',
+    preco: PRECOS_ILHA.itens.ajudante,
+  },
+  {
+    id: 'garcom',
+    funcao: 'Garçom',
+    preco: PRECOS_ILHA.itens.garcom,
+  },
+] as const
+
+/** Regra da bebida livre na Ilha. Fonte: `docs/PESQUISA.md` (Fatos confirmados). */
+export const BEBIDA_LIVRE = {
+  porConvidado: PRECOS_ILHA.itens.bebidaLivrePorConvidado,
+  minimoConvidados: PRECOS_ILHA.itens.bebidaLivreMinimoConvidados,
+  piso: PRECOS_ILHA.itens.bebidaLivreMinimo,
+} as const
+
+/**
+ * Maior número de convidados em que o piso ainda é o valor cobrado.
+ * Derivado da tabela: 37 convidados × R$ 8,00 = R$ 296,00, abaixo do piso.
+ */
+export const CONVIDADOS_ATE_PISO = Math.ceil(BEBIDA_LIVRE.piso / BEBIDA_LIVRE.porConvidado) - 1
+
+/**
+ * Total da bebida livre de um evento.
+ *
+ * `BEBIDA_LIVRE.minimoConvidados` é o mínimo para contratar: abaixo dele a
+ * página não cota valor nenhum e devolve `null`. A partir do mínimo, o total é
+ * o maior valor entre a conta por convidado e o piso por evento — por isso o
+ * piso domina até `CONVIDADOS_ATE_PISO` convidados.
+ *
+ * A leitura do mínimo está registrada em `docs/PESQUISA.md` e em PAMP-324.
+ */
+export function totalBebidaLivre(convidados: number): number | null {
+  if (!Number.isFinite(convidados) || convidados < BEBIDA_LIVRE.minimoConvidados) {
+    return null
+  }
+  const quantidade = Math.floor(convidados)
+  return Math.max(quantidade * BEBIDA_LIVRE.porConvidado, BEBIDA_LIVRE.piso)
+}
+
 /** Plano pelo id; um id ausente é erro de dados, não de tela. */
 export function planoPorId(id: PlanoId): Plano {
   const plano = PLANOS.find((item) => item.id === id)
