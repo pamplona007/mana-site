@@ -31,6 +31,10 @@ O site **espelha** o app de orçamentos. Se um preço mudar lá, muda aqui — e
 - Rodízio válido com **sinal de 30%** do total.
 - Orçamento válido por **48h**.
 - Bebida livre (Ilha): **R$ 8,00 por convidado**, mínimo de 20 convidados, piso de R$ 300,00.
+- Crianças: **0–4 anos não pagam; 5–9 anos pagam metade** (`CRIANCAS` em `src/data/planos.ts`).
+- Sinal de reserva: **30%** do total (`SINAL_RESERVA` em `src/data/planos.ts`).
+- Preços de tabela dos rodízios são **por pessoa** (fonte: `PRODUCT.md`, seção Confirmado).
+- Valor à vista = parcelado − 15%, calculado em centavos com o meio-centavo para cima (`precoAvista` em `src/utils/money.ts`): Pizzas por unidade, 78,50 − 15% = 66,725 → R$ 66,73.
 
 ## Não sabemos (e o site não vai fingir saber)
 
@@ -46,6 +50,17 @@ O site **espelha** o app de orçamentos. Se um preço mudar lá, muda aqui — e
 | depoimentos / cases de cliente no formato de "case" | Não exibir |
 
 Se uma página ficar curta por causa dessas lacunas, **ela fica curta**. Encher com texto genérico ("qualidade que você merece") é pior que uma página enxuta e verdadeira.
+
+## Pendências da página /planos (não publicadas)
+
+Estes valores aparecem em rascunhos do brief, mas não estão confirmados aqui nem em `src/data/`. A página **não** os mostra; quando confirmados, entram aqui com a fonte e depois em `src/data/planos.ts`.
+
+| Item | Situação |
+|---|---|
+| Cento extra de salgado (R$ 75) | `PRODUCT.md` lista, mas não há constante em `src/data/` nem confirmação em `mana-orcamentos`. Fora da página. |
+| Alteração de valor / hora extra após 22h | Sem regra nem valor confirmados. Fora da página e da FAQ. |
+| Deslocamento incluso até 25 km e as regiões cobradas à parte | `PRODUCT.md` e `src/data/planos.ts`: "incluso até 25 km"; Fortaleza/Messejana (R$ 60) e Eusébio/Caucaia (R$ 100) com cobrança à parte, uma vez por evento. A página usa essa redação e **não** interpreta como as duas regras se combinam, nem afirma que a área atendida acaba nos 25 km. Se o Lucas esclarecer, ajustar aqui e na página (PAMP-324). |
+| Preço "por pessoa" em Pizzas por unidade | `PRODUCT.md` lista os quatro como "por pessoa", mas a descrição do plano diz "cobrança por unidade". A página só diz "por pessoa" nos três rodízios. |
 
 ## Perguntas abertas para o Lucas
 

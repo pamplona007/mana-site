@@ -1,0 +1,52 @@
+.resumo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.resumoItem {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--coal-3);
+  border-radius: var(--radius-pill);
+  background: var(--coal);
+}
+
+.resumoRotulo {
+  order: 2;
+  font-size: var(--text-label);
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--cream-faint);
+}
+
+.resumoValor {
+  order: 1;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-h3);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ochre);
+}
+
+@media (max-width: 640px) {
+  .resumo {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2);
+  }
+
+  .resumoItem {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-1);
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-lg);
+  }
+}
