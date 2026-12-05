@@ -12,5 +12,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/`, lastModified: agora, changeFrequency: 'monthly', priority: 1 },
     { url: `${SITE_URL}/cardapio`, lastModified: agora, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${SITE_URL}/planos`, lastModified: agora, changeFrequency: 'monthly', priority: 0.9 },
+    { url: `${SITE_URL}/eventos`, lastModified: agora, changeFrequency: 'monthly', priority: 0.8 },
   ]
 }
