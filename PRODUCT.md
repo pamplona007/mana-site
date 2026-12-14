@@ -29,7 +29,7 @@ Sucesso = a pessoa entende em menos de um minuto o que a Maná oferece, quanto c
 - O orçamento é gerado no app interno (`mana-orcamentos`) e enviado como PDF; o site **não** reproduz o PDF
 - Deslocamento incluso até 25 km; regiões com cobrança à parte: Fortaleza/Messejana e Eusébio/Caucaia
 - Validade do orçamento: 48h; sinal de reserva de 30% do total
-- Bebida livre na Ilha: R$ 8,00 por convidado, mínimo de 20 convidados e piso de R$ 300,00
+- Bebida livre na Ilha: R$ 300,00 para 20 convidados e R$ 8,00 por convidado acima de 20; o mínimo de 20 convidados vale para o evento inteiro
 
 ## Capabilities and Constraints
 

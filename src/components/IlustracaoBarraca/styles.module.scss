@@ -1,0 +1,158 @@
+.figura {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.quadro {
+  position: relative;
+  padding: var(--space-5);
+  border: 1px solid var(--coal-3);
+  border-radius: var(--radius-lg);
+  background-color: var(--ink-deep);
+  background-image:
+    radial-gradient(70% 60% at 50% 32%, var(--wine-veil) 0%, transparent 72%),
+    radial-gradient(40% 32% at 82% 88%, var(--rust-wash) 0%, transparent 70%),
+    linear-gradient(var(--hairline-cream) 1px, transparent 1px),
+    linear-gradient(90deg, var(--hairline-cream) 1px, transparent 1px);
+  background-size: auto, auto, 40px 40px, 40px 40px;
+  box-shadow: var(--shadow-wine-glow);
+  overflow: hidden;
+}
+
+.desenho {
+  width: 100%;
+  height: auto;
+}
+
+/* Traços do desenho: cor sempre de token. */
+.traco {
+  fill: none;
+  stroke: var(--cream-dim);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tracoFino {
+  fill: none;
+  stroke: var(--cream-faint);
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.8;
+}
+
+.tracoAcento {
+  fill: none;
+  stroke: var(--ochre);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cheio {
+  fill: var(--coal-2);
+}
+
+.contorno {
+  fill: none;
+  stroke: var(--cream-dim);
+  stroke-width: 1.25;
+}
+
+.contornoAcento {
+  fill: none;
+  stroke: var(--ochre);
+  stroke-width: 1.25;
+}
+
+.placa {
+  fill: var(--ochre);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+}
+
+.pizza {
+  fill: var(--rust-wash-strong);
+  stroke: var(--ochre);
+  stroke-width: 1.6;
+}
+
+.massa {
+  fill: none;
+  stroke: var(--ochre);
+  stroke-width: 1;
+  opacity: 0.45;
+}
+
+.tomate {
+  fill: var(--wine-light);
+}
+
+.manjericao {
+  fill: var(--success);
+}
+
+.queijo {
+  fill: var(--ochre);
+  opacity: 0.7;
+}
+
+.vapor {
+  fill: none;
+  stroke: var(--cream-faint);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  opacity: 0.6;
+}
+
+.brilho {
+  fill: var(--ochre);
+  opacity: 0.5;
+}
+
+.selo {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
+  padding: 3px var(--space-3);
+  border: 1px dashed var(--ochre);
+  border-radius: var(--radius-pill);
+  background: var(--ink-veil);
+  color: var(--ochre);
+  font-size: var(--text-label);
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+.legenda {
+  max-width: 46ch;
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--cream-faint);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .figura {
+    animation: entrar var(--dur-slow) var(--ease-out) both;
+    animation-delay: 120ms;
+  }
+}
+
+@keyframes entrar {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

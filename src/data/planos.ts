@@ -181,6 +181,63 @@ export const PRECOS_ILHA = {
   },
 } as const
 
+/** Barracas da Ilha: capacidade de convidados e valor da estrutura montada no local. */
+export const BARRACAS_ILHA = [
+  { convidados: 50, preco: PRECOS_ILHA.itens.barraca50 },
+  { convidados: 80, preco: PRECOS_ILHA.itens.barraca80 },
+  { convidados: 120, preco: PRECOS_ILHA.itens.barraca120 },
+] as const
+
+export type FuncaoEquipe = {
+  id: 'pizzaiolo' | 'ajudante' | 'garcom'
+  funcao: string
+  preco: number
+}
+
+/** Equipe opcional da Ilha, cobrada por função. */
+export const EQUIPE_ILHA: readonly FuncaoEquipe[] = [
+  {
+    id: 'pizzaiolo',
+    funcao: 'Pizzaiolo',
+    preco: PRECOS_ILHA.itens.pizzaiolo,
+  },
+  {
+    id: 'ajudante',
+    funcao: 'Ajudante',
+    preco: PRECOS_ILHA.itens.ajudante,
+  },
+  {
+    id: 'garcom',
+    funcao: 'Garçom',
+    preco: PRECOS_ILHA.itens.garcom,
+  },
+] as const
+
+/** Regra da bebida livre na Ilha. Fonte: `docs/PESQUISA.md` (Fatos confirmados). */
+export const BEBIDA_LIVRE = {
+  porConvidado: PRECOS_ILHA.itens.bebidaLivrePorConvidado,
+  minimoConvidados: PRECOS_ILHA.itens.bebidaLivreMinimoConvidados,
+  /** Valor que cobre até `minimoConvidados` convidados. */
+  valorAteMinimo: PRECOS_ILHA.itens.bebidaLivreMinimo,
+} as const
+
+/**
+ * Total da bebida livre de um evento: R$ 300,00 para 20 convidados, e
+ * R$ 8,00 para cada convidado acima de 20.
+ *
+ * `BEBIDA_LIVRE.minimoConvidados` é o mínimo para contratar o evento inteiro:
+ * abaixo dele a página não cota valor nenhum e devolve `null`.
+ * Regra confirmada pelo Lucas em PAMP-324 e PAMP-313 (2026-12-11), ver `docs/PESQUISA.md`.
+ */
+export function totalBebidaLivre(convidados: number): number | null {
+  if (!Number.isFinite(convidados) || convidados < BEBIDA_LIVRE.minimoConvidados) {
+    return null
+  }
+  const quantidade = Math.floor(convidados)
+  const acimaDoMinimo = quantidade - BEBIDA_LIVRE.minimoConvidados
+  return BEBIDA_LIVRE.valorAteMinimo + acimaDoMinimo * BEBIDA_LIVRE.porConvidado
+}
+
 /** Plano pelo id; um id ausente é erro de dados, não de tela. */
 export function planoPorId(id: PlanoId): Plano {
   const plano = PLANOS.find((item) => item.id === id)

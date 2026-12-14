@@ -33,7 +33,17 @@ export const REGIOES_ATENDIDAS = [
   { nome: 'Eusébio e Caucaia', deslocamento: 100 },
 ] as const
 
-export const LINK_WHATSAPP =
-  `https://wa.me/5585992803884?text=${encodeURIComponent(
-    'Olá! Vim pelo site da Maná Pizzas & Eventos. Quero um orçamento.',
-  )}`
+const WHATSAPP_NUMERO = '5585992803884'
+
+function linkWhatsapp(mensagem: string): string {
+  return `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(mensagem)}`
+}
+
+export const LINK_WHATSAPP = linkWhatsapp(
+  'Olá! Vim pelo site da Maná Pizzas & Eventos. Quero um orçamento.',
+)
+
+/** Link com contexto de evento, para as ações da página `/eventos`. */
+export const LINK_WHATSAPP_EVENTO = linkWhatsapp(
+  'Olá! Vim pelo site da Maná Pizzas & Eventos. Quero um orçamento para um evento com a Ilha de pizzas.',
+)
