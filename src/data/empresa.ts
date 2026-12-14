@@ -6,6 +6,8 @@
  * pedir a informação, nunca preencher com valor fictício.
  */
 
+import { montarLinkWhatsapp } from '@/utils/whatsapp'
+
 export const EMPRESA = {
   nome: 'Maná Pizzas & Eventos',
   nomeFantasia: 'Maná Pizzas & Eventos',
@@ -33,17 +35,18 @@ export const REGIOES_ATENDIDAS = [
   { nome: 'Eusébio e Caucaia', deslocamento: 100 },
 ] as const
 
-const WHATSAPP_NUMERO = '5585992803884'
+export const WHATSAPP_NUMERO = '5585992803884'
 
-function linkWhatsapp(mensagem: string): string {
-  return `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(mensagem)}`
-}
+/** Abertura das mensagens que o site prepara para o WhatsApp. */
+export const ABERTURA_WHATSAPP = 'Olá! Vim pelo site da Maná Pizzas & Eventos. Quero um orçamento.'
 
-export const LINK_WHATSAPP = linkWhatsapp(
-  'Olá! Vim pelo site da Maná Pizzas & Eventos. Quero um orçamento.',
-)
+/** Número direto, sem mensagem pronta: para quem só quer chamar. */
+export const LINK_WHATSAPP_DIRETO = `https://wa.me/${WHATSAPP_NUMERO}`
+
+export const LINK_WHATSAPP = montarLinkWhatsapp(WHATSAPP_NUMERO, ABERTURA_WHATSAPP)
 
 /** Link com contexto de evento, para as ações da página `/eventos`. */
-export const LINK_WHATSAPP_EVENTO = linkWhatsapp(
+export const LINK_WHATSAPP_EVENTO = montarLinkWhatsapp(
+  WHATSAPP_NUMERO,
   'Olá! Vim pelo site da Maná Pizzas & Eventos. Quero um orçamento para um evento com a Ilha de pizzas.',
 )

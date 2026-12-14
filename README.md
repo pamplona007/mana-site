@@ -17,6 +17,7 @@ Site institucional da **Maná Pizzas & Eventos**: rodízio de pizza de longa mat
 | @testing-library/react | 16.3 | testes de componente |
 | @playwright/test | 1.65 | E2E (`e2e/`) |
 | ESLint | 9.39 | `eslint-config-next` (flat config) |
+| React Hook Form + Zod | 7.93 / 4.6 | formulário de `/contato` (`src/schemas/`) |
 
 **Por que Next.js e não Vite SPA:** o site precisa ser indexável (cardápio, planos e eventos no Google), com metadados e OG por rota. Uma SPA client-side do Vite entregaria HTML vazio ao crawler. O app interno de orçamentos (`mana-orcamentos`) é Vite porque é uma ferramenta logada; aqui o requisito é oposto.
 
@@ -56,7 +57,8 @@ Copie `.env.example` para `.env.local` ao mexer no canonical.
 src/
 ├── app/            # rotas do App Router (uma pasta por rota) + layout, sitemap, robots
 ├── components/     # reutilizáveis: uma pasta por componente (index.tsx + styles.module.scss)
-├── data/           # dados do negócio: empresa, cardápio, planos (fonte única de verdade)
+├── data/           # dados do negócio: empresa, cardápio, planos, galeria (fonte única de verdade)
+├── schemas/        # validação de formulários (Zod), um arquivo por formulário
 ├── styles/         # tokens.scss, fonts.scss, global.scss
 └── utils/          # domínio puro: formatação de moeda, slugs, etc.
 tests/unit/         # testes Vitest

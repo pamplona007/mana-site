@@ -1,0 +1,136 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  width: 100%;
+  max-width: 44rem;
+}
+
+.aviso {
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--rust-border);
+  border-radius: var(--radius-md);
+  background: var(--rust-wash);
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--cream-dim);
+}
+
+.grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.campoAmplo {
+  grid-column: 1 / -1;
+}
+
+.rotulo {
+  font-family: var(--font-body);
+  font-size: var(--text-label);
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--cream-faint);
+}
+
+.controle {
+  width: 100%;
+  min-height: 48px;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--coal-3);
+  border-radius: var(--radius-md);
+  background: var(--coal-2);
+  color-scheme: dark;
+  /* 16px impede o zoom automático do iOS ao focar o campo */
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: var(--leading-normal);
+  color: var(--cream);
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out);
+
+  &::placeholder {
+    color: var(--cream-faint);
+  }
+
+  &:focus-visible {
+    border-color: var(--ochre);
+  }
+
+  &[aria-invalid='true'] {
+    border-color: var(--wine-light);
+  }
+}
+
+.area {
+  min-height: 7rem;
+  resize: vertical;
+}
+
+.dica {
+  font-size: var(--text-xs);
+  line-height: var(--leading-snug);
+  color: var(--cream-faint);
+}
+
+.erro {
+  font-size: var(--text-xs);
+  line-height: var(--leading-snug);
+  color: var(--wine-light);
+}
+
+/* Vazia, a região de status não ocupa espaço: o gap do formulário não deve aparecer. */
+.status:empty {
+  margin-top: calc(var(--space-5) * -1);
+}
+
+.envio {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border: 1px solid var(--coal-3);
+  border-radius: var(--radius-lg);
+  background: var(--coal);
+}
+
+.envioTexto {
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--cream-dim);
+}
+
+@media (min-width: 720px) {
+  .grade {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .envio {
+    animation: entrar var(--dur-base) var(--ease-out) both;
+  }
+}
+
+@keyframes entrar {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
