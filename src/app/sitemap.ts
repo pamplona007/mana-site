@@ -13,5 +13,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/cardapio`, lastModified: agora, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${SITE_URL}/planos`, lastModified: agora, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${SITE_URL}/eventos`, lastModified: agora, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${SITE_URL}/contato`, lastModified: agora, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${SITE_URL}/sobre`, lastModified: agora, changeFrequency: 'monthly', priority: 0.6 },
+    { url: `${SITE_URL}/galeria`, lastModified: agora, changeFrequency: 'monthly', priority: 0.6 },
   ]
 }

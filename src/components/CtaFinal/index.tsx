@@ -20,7 +20,7 @@ export function CtaFinal() {
           <Button href={LINK_WHATSAPP} variant="primary" size="lg">
             Orçar pelo WhatsApp
           </Button>
-          <Button href="/contato" variant="ghost" size="lg">
+          <Button href="/contato#formulario" variant="ghost" size="lg">
             Preencher os dados antes
           </Button>
         </div>
