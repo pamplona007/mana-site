@@ -83,7 +83,7 @@ export function SiteHeader() {
             aria-label={`${EMPRESA.nome} — página inicial`}
             onClick={() => setAberto(false)}
           >
-            <Image src="/logo-mana.png" alt="" width={737} height={488} className={styles.logo} priority />
+            <Image src="/logo-mana.png" alt="" width={737} height={488} sizes="40px" className={styles.logo} />
             <span className={styles.brandName}>{EMPRESA.nome}</span>
           </Link>
 

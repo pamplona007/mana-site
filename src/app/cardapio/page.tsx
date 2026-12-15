@@ -1,4 +1,4 @@
-import type { Metadata } from 'next'
+import { metadataDaRota } from '@/app/seo'
 import { Button } from '@/components/Button'
 import { CardapioCategorias } from '@/components/CardapioCategorias'
 import { CtaFinal } from '@/components/CtaFinal'
@@ -10,11 +10,11 @@ import styles from './styles.module.scss'
 const TOTAL_SABORES = SABORES.length
 const TOTAL_CATEGORIAS = CATEGORIAS_SABOR.length
 
-export const metadata: Metadata = {
-  title: 'Cardápio: sabores salgados, doces e premium',
-  description: `${TOTAL_SABORES} sabores em ${TOTAL_CATEGORIAS} categorias, todos sobre a mesma massa de longa maturação e fermentação à frio. Salgadas, doces e os premium da casa.`,
-  alternates: { canonical: '/cardapio' },
-}
+export const metadata = metadataDaRota({
+  caminho: '/cardapio',
+  titulo: 'Cardápio: sabores salgados, doces e premium',
+  descricao: `${TOTAL_SABORES} sabores em ${TOTAL_CATEGORIAS} categorias, todos sobre a mesma massa de longa maturação e fermentação à frio. Salgadas, doces e os premium da casa.`,
+})
 
 export default function CardapioPage() {
   return (

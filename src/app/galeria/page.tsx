@@ -1,16 +1,16 @@
-import type { Metadata } from 'next'
 import Image from 'next/image'
+import { metadataDaRota } from '@/app/seo'
 import { CtaFinal } from '@/components/CtaFinal'
 import { Section } from '@/components/Section'
 import { FOTOS_GALERIA } from '@/data/galeria'
 import styles from './styles.module.scss'
 
-export const metadata: Metadata = {
-  title: 'Galeria: a massa e as pizzas da Maná',
-  description:
+export const metadata = metadataDaRota({
+  caminho: '/galeria',
+  titulo: 'Galeria: a massa e as pizzas da Maná',
+  descricao:
     'Fotos da massa e das pizzas da Maná Pizzas & Eventos. Por enquanto, a galeria não tem fotos de eventos.',
-  alternates: { canonical: '/galeria' },
-}
+})
 
 export default function GaleriaPage() {
   return (

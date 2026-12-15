@@ -1,4 +1,4 @@
-import type { Metadata } from 'next'
+import { metadataDaRota } from '@/app/seo'
 import { Button } from '@/components/Button'
 import { Condicoes } from '@/components/Condicoes'
 import { CtaFinal } from '@/components/CtaFinal'
@@ -22,11 +22,11 @@ import styles from './styles.module.scss'
 
 const MENOR_PRECO = Math.min(...Object.values(PRECOS_PLANOS).map((preco) => preco.parcelado))
 
-export const metadata: Metadata = {
-  title: 'Planos e preços do rodízio de pizza',
-  description: `Rodízio de pizza a partir de ${formatBRL(MENOR_PRECO)}, em até ${PARCELAS}×, ou ${formatPercent(DESCONTO_AVISTA)} menos à vista no Pix. Premium, Livre com e sem bebida e pizzas por unidade.`,
-  alternates: { canonical: '/planos' },
-}
+export const metadata = metadataDaRota({
+  caminho: '/planos',
+  titulo: 'Planos e preços do rodízio de pizza',
+  descricao: `Rodízio de pizza a partir de ${formatBRL(MENOR_PRECO)}, em até ${PARCELAS}×, ou ${formatPercent(DESCONTO_AVISTA)} menos à vista no Pix. Premium, Livre com e sem bebida e pizzas por unidade.`,
+})
 
 const RESUMO = [
   { valor: `−${formatPercent(DESCONTO_AVISTA)}`, rotulo: 'à vista no Pix' },

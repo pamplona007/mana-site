@@ -1,6 +1,5 @@
 import type { MetadataRoute } from 'next'
-
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://mana-site-alpha.vercel.app'
+import { SITE_URL } from '@/app/seo'
 
 export default function robots(): MetadataRoute.Robots {
   return {

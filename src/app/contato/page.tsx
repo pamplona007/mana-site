@@ -1,4 +1,4 @@
-import type { Metadata } from 'next'
+import { metadataDaRota } from '@/app/seo'
 import { Button } from '@/components/Button'
 import { Faq, type FaqItem } from '@/components/Faq'
 import { FormularioContato } from '@/components/FormularioContato'
@@ -18,11 +18,11 @@ import {
 import { formatPercent } from '@/utils/money'
 import styles from './styles.module.scss'
 
-export const metadata: Metadata = {
-  title: 'Contato: chame a Maná pelo WhatsApp',
-  description: `Fale com a Maná Pizzas & Eventos pelo WhatsApp, ${EMPRESA.whatsapp}, ou pelo formulário, que monta a mensagem com os dados do seu evento. Atendimento em ${EMPRESA.cidade} e região.`,
-  alternates: { canonical: '/contato' },
-}
+export const metadata = metadataDaRota({
+  caminho: '/contato',
+  titulo: 'Contato: chame a Maná pelo WhatsApp',
+  descricao: `Fale com a Maná pelo WhatsApp, ${EMPRESA.whatsapp}, ou pelo formulário de evento. Atendimento em ${EMPRESA.cidade} e região.`,
+})
 
 const FAQ: readonly FaqItem[] = [
   {

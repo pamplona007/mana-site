@@ -25,6 +25,7 @@ Use **npm** (`package-lock.json`; `npm ci`).
 | `npm run test:watch` | Vitest em watch. |
 | `npm run test:e2e` | Playwright (Chromium), dev server na porta fixa `5181`. |
 | `npm run test:e2e:ui` / `npm run test:e2e:headed` | Playwright em modo UI / com navegador visível. |
+| `node scripts/gerar-og-image.mjs` | Regera `public/og-image.png` (só quando a arte em `scripts/og/` mudar). |
 
 **E2E local:** na primeira vez, `npx playwright install --with-deps chromium`.
 
@@ -53,6 +54,7 @@ src/
 └── utils/         # domínio puro: moeda, slugs, formatação
 tests/unit/        # Vitest
 e2e/               # Playwright
+scripts/           # geradores de asset (og-image): HTML de origem + script de render
 docs/              # PESQUISA.md, BRAND.md, PLANO-DO-SITE.md
 ```
 
@@ -63,8 +65,8 @@ docs/              # PESQUISA.md, BRAND.md, PLANO-DO-SITE.md
 ## Como adicionar uma rota
 
 1. Crie `src/app/nome-da-rota/page.tsx` e `src/app/nome-da-rota/styles.module.scss`.
-2. Exporte `metadata` da rota (`title`, `description`) — herda o template do `layout.tsx`.
-3. Adicione a rota em `src/app/sitemap.ts` **no mesmo PR**.
+2. Exporte `metadata = metadataDaRota({ caminho, titulo, descricao })`, de `@/app/seo`. O helper monta título absoluto com a marca, canonical, Open Graph e Twitter. Sem ele, a rota herda o canonical e o `og:*` da home.
+3. Adicione a rota em `src/app/sitemap.ts` e em `ROTAS` de `tests/unit/seo.test.ts`, **no mesmo PR**.
 4. Se for link novo de navegação, adicione em `src/components/SiteHeader/index.tsx` e `SiteFooter`.
 5. Escreva o teste antes (Vitest para conteúdo/dados, Playwright para o fluxo).
 
