@@ -1,11 +1,11 @@
 import type { Metadata } from 'next'
+import { IMAGEM_OG, SITE_URL } from '@/app/seo'
 import { EMPRESA } from '@/data/empresa'
 import { SiteFooter } from '@/components/SiteFooter'
 import { SiteHeader } from '@/components/SiteHeader'
 import '@/styles/global.scss'
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://mana-site-alpha.vercel.app'
-
+/** Padrão para o que não define metadados próprios. Cada rota sobrescreve com `metadataDaRota`. */
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
@@ -21,19 +21,20 @@ export const metadata: Metadata = {
     siteName: EMPRESA.nome,
     title: `${EMPRESA.nome} — Rodízio de pizza em casa`,
     description: EMPRESA.descricao,
-    images: [{ url: '/logo-mana.png', width: 737, height: 488, alt: EMPRESA.nome }],
+    images: [IMAGEM_OG],
   },
   twitter: {
     card: 'summary_large_image',
     title: `${EMPRESA.nome} — Rodízio de pizza em casa`,
     description: EMPRESA.descricao,
+    images: [IMAGEM_OG],
   },
   alternates: { canonical: '/' },
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-BR">
+    <html lang="pt-BR" data-scroll-behavior="smooth">
       <body>
         <a className="skip-link" href="#conteudo">
           Pular para o conteúdo

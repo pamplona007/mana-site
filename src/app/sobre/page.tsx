@@ -1,6 +1,6 @@
-import type { Metadata } from 'next'
 import Link from 'next/link'
 import { IconPizza, IconTent, IconToolsKitchen2 } from '@tabler/icons-react'
+import { metadataDaRota } from '@/app/seo'
 import { Button } from '@/components/Button'
 import { Card } from '@/components/Card'
 import { CtaFinal } from '@/components/CtaFinal'
@@ -9,12 +9,12 @@ import { SABORES } from '@/data/cardapio'
 import { EMPRESA, REGIOES_ATENDIDAS } from '@/data/empresa'
 import styles from './styles.module.scss'
 
-export const metadata: Metadata = {
-  title: 'Sobre: massa de longa maturação',
-  description:
+export const metadata = metadataDaRota({
+  caminho: '/sobre',
+  titulo: 'Sobre: massa de longa maturação',
+  descricao:
     'A Maná Pizzas & Eventos: rodízio de pizza com massa de longa maturação e fermentação a frio, em casa ou em eventos em Fortaleza e região.',
-  alternates: { canonical: '/sobre' },
-}
+})
 
 const FORMAS_DE_ATENDER = [
   {

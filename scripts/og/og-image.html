@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <title>Imagem de compartilhamento · Maná Pizzas &amp; Eventos</title>
+    <style>
+      /* Fontes e logo vêm de public/. Cores são os tokens de src/styles/tokens.scss. */
+      @font-face {
+        font-family: 'Fraunces';
+        font-style: normal;
+        font-weight: 700;
+        src: url('../../public/fonts/fraunces-latin-700-normal.woff2') format('woff2');
+      }
+      @font-face {
+        font-family: 'Inter';
+        font-style: normal;
+        font-weight: 400;
+        src: url('../../public/fonts/inter-latin-400-normal.woff2') format('woff2');
+      }
+      @font-face {
+        font-family: 'Inter';
+        font-style: normal;
+        font-weight: 600;
+        src: url('../../public/fonts/inter-latin-600-normal.woff2') format('woff2');
+      }
+
+      html,
+      body {
+        margin: 0;
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+      }
+
+      body {
+        position: relative;
+        background-color: #0e0b08;
+        background-image:
+          radial-gradient(at 18% 14%, rgba(181, 71, 27, 0.22) 0%, transparent 52%),
+          radial-gradient(at 86% 100%, rgba(107, 31, 42, 0.38) 0%, transparent 58%);
+        color: #f5e9d7;
+        font-family: 'Inter', sans-serif;
+      }
+
+      .quadro {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        gap: 80px;
+        padding: 0 104px;
+      }
+
+      .logo {
+        width: 400px;
+        height: auto;
+        flex: none;
+      }
+
+      .texto {
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+      }
+
+      .eyebrow {
+        margin: 0;
+        color: #d4a24a;
+        font-size: 22px;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      .titulo {
+        margin: 0;
+        font-family: 'Fraunces', serif;
+        font-weight: 700;
+        font-size: 74px;
+        line-height: 1.02;
+        letter-spacing: -0.02em;
+        text-wrap: balance;
+      }
+
+      .regua {
+        width: 120px;
+        height: 6px;
+        background: #b5471b;
+        border-radius: 3px;
+      }
+
+      .marca {
+        margin: 0;
+        color: #c9b89a;
+        font-size: 30px;
+        font-weight: 400;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="quadro">
+      <img class="logo" src="../../public/logo-mana.png" alt="" />
+      <div class="texto">
+        <p class="eyebrow">Fortaleza e região</p>
+        <h1 class="titulo">Rodízio de pizza de longa maturação</h1>
+        <div class="regua"></div>
+        <p class="marca">Maná Pizzas &amp; Eventos</p>
+      </div>
+    </div>
+  </body>
+</html>

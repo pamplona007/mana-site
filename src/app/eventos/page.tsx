@@ -1,6 +1,6 @@
-import type { Metadata } from 'next'
 import Link from 'next/link'
 import { IconMapPin, IconPizza, IconTent, IconUsersGroup } from '@tabler/icons-react'
+import { metadataDaRota } from '@/app/seo'
 import { Button } from '@/components/Button'
 import { CalculadoraBebida } from '@/components/CalculadoraBebida'
 import { Card } from '@/components/Card'
@@ -31,11 +31,11 @@ const FUNCOES_DA_EQUIPE = juntarLista(
   EQUIPE_ILHA.map((funcao) => funcao.funcao.toLocaleLowerCase('pt-BR')),
 )
 
-export const metadata: Metadata = {
-  title: 'Eventos: a Ilha de pizzas na sua festa',
-  description: `Ilha de pizzas para eventos: pizzas por unidade a ${formatBRL(PRECOS_ILHA.itens.pizza)}, barracas para ${MENOR_BARRACA} a ${MAIOR_BARRACA} convidados e equipe opcional. A Maná monta a estrutura no local, em ${EMPRESA.cidade} e região.`,
-  alternates: { canonical: '/eventos' },
-}
+export const metadata = metadataDaRota({
+  caminho: '/eventos',
+  titulo: 'Eventos: a Ilha de pizzas na sua festa',
+  descricao: `Ilha de pizzas para eventos: pizzas por unidade a ${formatBRL(PRECOS_ILHA.itens.pizza)}, barracas para ${MENOR_BARRACA} a ${MAIOR_BARRACA} convidados. A Maná monta a estrutura no local, em ${EMPRESA.cidade} e região.`,
+})
 
 const PILARES = [
   {

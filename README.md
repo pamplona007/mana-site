@@ -40,6 +40,7 @@ Use **npm** (há `package-lock.json`; instale com `npm ci`).
 | `npm run test:e2e` | Playwright (Chromium) sobre o dev server na porta fixa `5181`. |
 | `npm run test:e2e:ui` | Playwright em modo UI. |
 | `npm run test:e2e:headed` | Playwright com navegador visível. |
+| `node scripts/gerar-og-image.mjs` | Regera `public/og-image.png` (1200×630) a partir de `scripts/og/og-image.html`. Só quando a arte mudar. |
 
 **E2E local:** na primeira vez, rode `npx playwright install --with-deps chromium`. O `playwright.config.ts` sobe o dev server em `http://127.0.0.1:5181` e reaproveita um servidor já aberto nessa porta fora do CI.
 
@@ -63,6 +64,7 @@ src/
 └── utils/          # domínio puro: formatação de moeda, slugs, etc.
 tests/unit/         # testes Vitest
 e2e/                # specs Playwright
+scripts/            # geradores de asset (og-image: HTML de origem + script de render)
 docs/               # pesquisa de marca, plano do site, decisões
 ```
 

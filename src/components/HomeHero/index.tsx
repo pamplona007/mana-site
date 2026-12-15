@@ -35,7 +35,7 @@ export function HomeHero() {
               src="/images/pizza-premium.jpg"
               alt="Pizza de massa de longa maturação servida pela Maná"
               fill
-              priority
+              preload
               sizes="(max-width: 900px) 100vw, 46vw"
               className={styles.image}
             />

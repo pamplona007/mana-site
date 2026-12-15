@@ -18,7 +18,7 @@ export function SiteFooter() {
     <footer className={styles.footer}>
       <div className={styles.inner}>
         <div className={styles.brandColumn}>
-          <Image src="/logo-mana.png" alt={EMPRESA.nome} width={737} height={488} className={styles.logo} />
+          <Image src="/logo-mana.png" alt={EMPRESA.nome} width={737} height={488} sizes="160px" className={styles.logo} />
           <p className={styles.tagline}>{EMPRESA.tagline}</p>
           <p className={styles.address}>{EMPRESA.endereco}</p>
         </div>
