@@ -231,8 +231,24 @@ describe('página de eventos', () => {
     for (const pacote of PACOTES_ILHA) {
       expect(within(secaoPacotes).getByRole('heading', { level: 3, name: pacote.nome })).toBeInTheDocument()
       expect(within(secaoPacotes).getByText(formatBRL(pacote.preco))).toBeInTheDocument()
-      expect(pacote.preco).toBe(PRECOS_ILHA.pacotes[pacote.id])
     }
+  })
+
+  it('a pizza por unidade não promete sabores premium: a afirmação não tem fonte em docs/PESQUISA.md', () => {
+    render(<EventosPage />)
+
+    expect(secao('ilha')).not.toHaveTextContent('incluindo os premium')
+    expect(secao('ilha')).toHaveTextContent(`Cada pizza custa ${formatBRL(PRECOS_ILHA.itens.pizza)}.`)
+  })
+
+  it('a FAQ de sabores não promete o cardápio completo: os premium não têm fonte em docs/PESQUISA.md', () => {
+    render(<EventosPage />)
+
+    const faq = secao('faq')
+    expect(faq).not.toHaveTextContent('cardápio completo')
+    expect(faq).not.toHaveTextContent('incluindo os premium')
+    expect(within(faq).getByRole('link', { name: 'cardápio' })).toHaveAttribute('href', '/cardapio')
+    expect(faq).toHaveTextContent(`Cada pizza custa ${formatBRL(PRECOS_ILHA.itens.pizza)}.`)
   })
 
   it('lista as regiões atendidas sem valor, com aviso de acréscimo', () => {
@@ -241,8 +257,8 @@ describe('página de eventos', () => {
     const deslocamento = secao('deslocamento')
     for (const regiao of REGIOES_ATENDIDAS) {
       expect(within(deslocamento).getByText(regiao.nome)).toBeInTheDocument()
-      expect(within(deslocamento).queryByText(formatBRL(regiao.deslocamento))).not.toBeInTheDocument()
     }
+    expect(deslocamento).not.toHaveTextContent('R$')
     expect(
       within(deslocamento).getByText('Pode haver acréscimo de deslocamento, combinado no WhatsApp.'),
     ).toBeInTheDocument()

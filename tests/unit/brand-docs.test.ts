@@ -40,6 +40,12 @@ function tokensDaTabela(): Map<string, string> {
   return tokens
 }
 
+describe('src/styles/global.scss', () => {
+  it('os véus de fundo vêm dos tokens, sem rgba() literal', () => {
+    expect(ler('src/styles/global.scss')).not.toMatch(/rgba\(/)
+  })
+})
+
 describe('docs/BRAND.md x src/styles/tokens.scss', () => {
   it('todo token do bloco "Palette" está documentado com o mesmo hex', () => {
     const tabela = tokensDaTabela()

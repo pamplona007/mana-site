@@ -27,9 +27,9 @@ test('os quatro planos aparecem com o preço à vista e o parcelado corretos', a
     await expect(card.getByText(`ou ${PARCELAS}× de ${formatBRL(parcelado / PARCELAS)}`)).toBeVisible()
   }
 
-  // Valores à vista escritos por extenso: travam o arredondamento do meio-centavo.
+  // Valores à vista escritos por extenso: travam o arredondamento do meio-centavo (para baixo, PAMP-324).
   await expect(cards.getByText('R$ 99,96', { exact: true })).toBeVisible()
-  await expect(cards.getByText('R$ 66,73', { exact: true })).toBeVisible()
+  await expect(cards.getByText('R$ 66,72', { exact: true })).toBeVisible()
 })
 
 test('o Premium é o card dominante e o mais alto da grade', async ({ page }) => {
@@ -55,11 +55,12 @@ test('as condições estão na página', async ({ page }) => {
 
   const condicoes = page.locator('#condicoes')
   await expect(condicoes).toContainText('25 km')
-  await expect(condicoes).toContainText('R$ 60,00')
-  await expect(condicoes).toContainText('R$ 100,00')
+  await expect(condicoes).toContainText('Pode haver acréscimo de deslocamento, combinado no WhatsApp.')
+  await expect(condicoes).not.toContainText('R$ 60,00')
+  await expect(condicoes).not.toContainText('R$ 100,00')
   await expect(condicoes).toContainText('48 h')
   await expect(condicoes).toContainText('30%')
-  await expect(condicoes).toContainText('R$ 8,00')
+  await expect(condicoes).toContainText('R$ 300,00 para 20 convidados e R$ 8,00 por convidado a mais')
 })
 
 test('o CTA do hero e o do fim da página levam ao WhatsApp', async ({ page }) => {
