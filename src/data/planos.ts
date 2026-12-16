@@ -33,6 +33,9 @@ export const CRIANCAS = {
 /** Unidade do preço de tabela dos rodízios. Fonte: `PRODUCT.md` (preços de tabela, por pessoa). */
 const POR_PESSOA = 'por pessoa'
 
+/** Unidade do plano por unidade: o Lucas confirmou "por pizza" em PAMP-324 (2026-12-11). */
+const POR_PIZZA = 'por pizza'
+
 const TOTAL_PREMIUM = saboresPorCategoria('premium').length
 
 export type PrecoPlano = {
@@ -123,6 +126,7 @@ export const PLANOS: readonly Plano[] = [
     eyebrow: 'Por pedido',
     descricao: 'Você escolhe as pizzas pelo sabor e paga apenas o que leva.',
     inclui: ['Escolha livre dos sabores', 'Cobrança por unidade'],
+    unidadePreco: POR_PIZZA,
   },
 ] as const
 
@@ -170,14 +174,10 @@ export const PRECOS_ILHA = {
     ajudante: 100,
     garcom: 150,
   },
+  /** Valor do deslocamento por região. Único lugar onde ele fica: as páginas só avisam que pode haver acréscimo. */
   deslocamento: {
     fortaleza: 60,
     eusebio: 100,
-  },
-  pacotes: {
-    lanchinhos: 900,
-    acaiEssencial: 600,
-    acaiPremium: 800,
   },
 } as const
 

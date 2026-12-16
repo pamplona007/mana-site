@@ -2,7 +2,7 @@
 
 Site institucional da **Maná Pizzas & Eventos**: rodízio de pizza de longa maturação, com fermentação à frio, na sua casa ou no seu evento.
 
-> **Escopo do epic atual: frontend apenas.** Sem backend, sem CMS, sem formulário que grave dados. O contato acontece por **WhatsApp** — o site prepara a mensagem e abre o app. Não invente números de depoimentos, prizes, anos de mercado ou outros dados que não estejam em [docs/PESQUISA.md](docs/PESQUISA.md).
+> **Escopo do epic atual: frontend apenas.** Sem backend, sem CMS, sem formulário que grave dados. O contato acontece por **WhatsApp** — o site prepara a mensagem e abre o app. Não invente números de depoimentos, prêmios, anos de mercado ou outros dados que não estejam em [docs/PESQUISA.md](docs/PESQUISA.md).
 
 ## Stack
 

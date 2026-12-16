@@ -21,8 +21,8 @@ body {
   color: var(--cream);
   background-color: var(--ink);
   background-image:
-    radial-gradient(at 20% 0%, rgba(181, 71, 27, 0.08) 0%, transparent 50%),
-    radial-gradient(at 80% 100%, rgba(107, 31, 42, 0.06) 0%, transparent 50%);
+    radial-gradient(at 20% 0%, var(--rust-wash) 0%, transparent 50%),
+    radial-gradient(at 80% 100%, var(--wine-wash) 0%, transparent 50%);
   background-attachment: fixed;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;

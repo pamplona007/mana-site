@@ -25,7 +25,7 @@ export default function GaleriaPage() {
 
       <Section id="fotos">
         <ul className={styles.grade}>
-          {FOTOS_GALERIA.map((foto, indice) => (
+          {FOTOS_GALERIA.map((foto) => (
             <li key={foto.src} className={styles.item}>
               <figure className={styles.figura}>
                 <div className={styles.quadro} style={{ aspectRatio: `${foto.largura} / ${foto.altura}` }}>
@@ -33,7 +33,7 @@ export default function GaleriaPage() {
                     src={foto.src}
                     alt={foto.alt}
                     fill
-                    preload={indice === 0}
+                    preload
                     sizes="(max-width: 720px) 100vw, (max-width: 1100px) 50vw, 33vw"
                     className={styles.imagem}
                   />

@@ -9,7 +9,7 @@ Todo dado do site sai daqui ou de `src/data/`. Este documento é a origem das de
 | Cardápio (35 sabores, 3 categorias) | `mana-orcamentos` → `src/services/cardapio.ts` | `SABORES` (21 salgadas / 6 doces / 8 premium) |
 | Preços dos 4 planos | `mana-orcamentos` → `src/services/precos.ts` → `PRECOS_PLANOS` | 117,60 / 66,00 / 58,80 / 78,50 (parcelado) |
 | Preços da Ilha (itens, barraca, pacotes) | `mana-orcamentos` → `PRECOS_ILHA` | pizza R$ 35, barraca 50/80/120 = 650/900/1200 |
-| Deslocamento por região | `mana-orcamentos` → `PRECOS_ILHA.deslocamento` + `REGIOES_ATENDIDAS` | Fortaleza/Messejana R$ 60, Eusébio/Caucaia R$ 100 |
+| Deslocamento por região | `mana-orcamentos` → `PRECOS_ILHA.deslocamento` (valores) e `REGIOES_ATENDIDAS` (nomes) | Fortaleza/Messejana R$ 60, Eusébio/Caucaia R$ 100 (os valores não aparecem no site, ver PAMP-324) |
 | Desconto à vista, parcelas, validade, sinal | `mana-orcamentos` → `precos.ts` + `PRODUCT.md` + `docs/REGRAS-DE-NEGOCIO.md` | 15%, 10x, 48h, 30% |
 | Multiplicador de crianças | `mana-orcamentos` → `PRODUCT.md` (PAMP-274) | 0-4 anos grátis, 5-9 anos metade |
 | Telefone, WhatsApp, Instagram, cidade | `mana-orcamentos` → `CONFIG_DEFAULT.empresa` | (85) 99280-3884, @manarodizio, Fortaleza/CE |
@@ -34,7 +34,7 @@ O site **espelha** o app de orçamentos. Se um preço mudar lá, muda aqui — e
 - Crianças: **0–4 anos não pagam; 5–9 anos pagam metade** (`CRIANCAS` em `src/data/planos.ts`).
 - Sinal de reserva: **30%** do total (`SINAL_RESERVA` em `src/data/planos.ts`).
 - Preços de tabela dos rodízios são **por pessoa** (fonte: `PRODUCT.md`, seção Confirmado).
-- Valor à vista = parcelado − 15%, calculado em centavos com o meio-centavo para cima (`precoAvista` em `src/utils/money.ts`): Pizzas por unidade, 78,50 − 15% = 66,725 → R$ 66,73.
+- Valor à vista = parcelado − 15%, calculado em centavos com a fração de centavo para **baixo** (`precoAvista` em `src/utils/money.ts`): Pizzas por unidade, 78,50 − 15% = 66,725 → R$ 66,72. Decisão do Lucas em PAMP-324 (2026-12-11).
 
 ## Não sabemos (e o site não vai fingir saber)
 
@@ -51,16 +51,16 @@ O site **espelha** o app de orçamentos. Se um preço mudar lá, muda aqui — e
 
 Se uma página ficar curta por causa dessas lacunas, **ela fica curta**. Encher com texto genérico ("qualidade que você merece") é pior que uma página enxuta e verdadeira.
 
-## Pendências da página /planos (não publicadas)
+## Decisões da página /planos (PAMP-324, Lucas, 2026-12-11)
 
-Estes valores aparecem em rascunhos do brief, mas não estão confirmados aqui nem em `src/data/`. A página **não** os mostra; quando confirmados, entram aqui com a fonte e depois em `src/data/planos.ts`.
+Itens que estavam pendentes e foram respondidos pelo Lucas. O que vai ao ar sai daqui e de `src/data/`.
 
-| Item | Situação |
-|---|---|
-| Cento extra de salgado (R$ 75) | `PRODUCT.md` lista, mas não há constante em `src/data/` nem confirmação em `mana-orcamentos`. Fora da página. |
-| Alteração de valor / hora extra após 22h | Sem regra nem valor confirmados. Fora da página e da FAQ. |
-| Deslocamento incluso até 25 km e as regiões cobradas à parte | `PRODUCT.md` e `src/data/planos.ts`: "incluso até 25 km"; Fortaleza/Messejana (R$ 60) e Eusébio/Caucaia (R$ 100) com cobrança à parte, uma vez por evento. A página usa essa redação e **não** interpreta como as duas regras se combinam, nem afirma que a área atendida acaba nos 25 km. Se o Lucas esclarecer, ajustar aqui e na página (PAMP-324). Em 2026-12-11 ele respondeu que o valor do acréscimo é informado no atendimento e o site só avisa que pode haver acréscimo. A `/eventos` já segue isso; a `/planos` ainda não, por ser outra tarefa. |
-| Preço "por pessoa" em Pizzas por unidade | `PRODUCT.md` lista os quatro como "por pessoa", mas a descrição do plano diz "cobrança por unidade". A página só diz "por pessoa" nos três rodízios. |
+| Item | Decisão | Situação no site |
+|---|---|---|
+| Cento extra de salgado (R$ 75) | Confirmado: R$ 75. "Se formos mudar, fazemos depois em outra task." | Confirmado, mas **não publicado** em `/planos`: publicar não foi pedido na PAMP-324. |
+| Hora extra após 22h | A regra existe; o valor é informado no atendimento. | Não publicado: a página não mostra valor nem a regra. |
+| Deslocamento incluso até 25 km | `PRODUCT.md` e `src/data/planos.ts`: "incluso até 25 km". Em 2026-12-11 o Lucas respondeu que o valor do acréscimo é informado no atendimento pelo WhatsApp e que o site só avisa que pode haver acréscimo. Não interpretamos como as regras se combinam, nem afirmamos que a área acaba nos 25 km. | `/planos`, `/eventos`, `/contato` e `/sobre` listam as regiões **sem valor**. |
+| Preço por unidade (Pizzas por unidade) | **Confirmado: por pizza** (Lucas, PAMP-324, 2026-12-11). | O card mostra "por pizza"; os três rodízios seguem "por pessoa". |
 
 ## Pendências da página /eventos
 
@@ -71,7 +71,7 @@ Estes valores aparecem em rascunhos do brief, mas não estão confirmados aqui n
 | Entrada de R$ 350,00 | O valor está em `PRECOS_ILHA.itens.entrada` e a página o mostra como item à parte. O que a entrada inclui não está documentado. |
 | Mínimo de 20 convidados | **Confirmado pelo Lucas** (PAMP-324, 2026-12-11): o mínimo vale para o **rodízio inteiro**, não só para a bebida livre. A página não cota abaixo de 20 e diz isso no texto e no simulador ("O mínimo é de 20 convidados."). |
 | Cobrança acima do mínimo | **Confirmado pelo Lucas** (PAMP-324 e PAMP-313, 2026-12-11): R$ 300,00 para 20 convidados, e R$ 8,00 por convidado acima de 20 (soma, não piso). Com 38 convidados, R$ 444,00; com 40, R$ 460,00; com 120, R$ 1.100,00. A página implementa essa conta. |
-| Deslocamento | **Confirmado pelo Lucas** (PAMP-324, 2026-12-11): o valor do acréscimo é informado no WhatsApp, durante o atendimento. A `/eventos` lista as regiões atendidas sem valor e avisa que pode haver acréscimo. Os valores de `REGIOES_ATENDIDAS` continuam em `src/data/empresa.ts` porque a `/planos` ainda os mostra. |
+| Deslocamento | **Confirmado pelo Lucas** (PAMP-324, 2026-12-11): o valor do acréscimo é informado no WhatsApp, durante o atendimento. `/eventos` e `/planos` listam as regiões atendidas sem valor e avisam que pode haver acréscimo. Os valores ficam só em `PRECOS_ILHA.deslocamento` (`src/data/planos.ts`). |
 | Composição dos pacotes | **Confirmado pelo Lucas** (PAMP-324, 2026-12-11): as descrições de `PACOTES_ILHA` podem ser publicadas como estão. Elas vieram do espelho de `mana-orcamentos`; unificar as duas fontes de dados fica para depois. |
 | Descrições da equipe | A página mostra apenas função e preço (pizzaiolo, ajudante, garçom). Nenhuma descrição de responsabilidade foi publicada, porque não há fonte. |
 
@@ -83,9 +83,11 @@ Estes valores aparecem em rascunhos do brief, mas não estão confirmados aqui n
 4. Existe logo em SVG ou em alta resolução, e um favicon quadrado?
 5. Há mais fotos reais (da massa, do forno, de eventos) para a galeria?
 6. O cardápio do site deve ser o mesmo do app, ou o site mostra uma versão enxuta e o app a completa?
-7. O site deve exibir preços, or only "consulte"? (Recomendação: exibir — transparência de preço converte nesse tipo de negócio local.)
+7. O site deve exibir preços, ou só "consulte"? (Recomendação: exibir — transparência de preço converte nesse tipo de negócio local.)
 8. O fluxo de um evento com a Ilha inclui o cliente enviar a lista de convidados pelo WhatsApp? A página `/eventos` não publica essa etapa até a confirmação.
 9. ~~A bebida livre acima do mínimo é cobrada como piso ou como soma?~~ **Respondida** (Lucas, PAMP-324 e PAMP-313, 2026-12-11): soma. R$ 300,00 para 20 convidados e R$ 8,00 por convidado acima de 20.
+10. O mínimo de 20 convidados vale também para o rodízio em casa (Premium e Livre)? Hoje a `/planos` não fala em mínimo, e o formulário de `/contato` aceita a partir de 1 convidado (`src/schemas/contato.ts`).
+11. A Ilha de pizzas serve os sabores premium pelo mesmo R$ 35,00 por pizza? Hoje `/eventos` diz "Escolha os sabores no cardápio" e não afirma que os premium estão incluídos. Até a resposta, a página não promete isso.
 
 ## Como usar este documento
 

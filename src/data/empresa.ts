@@ -29,10 +29,14 @@ export const EMPRESA = {
   cnpj: '',
 } as const
 
-/** Área atendida com deslocamento incluso, por região. */
+/**
+ * Regiões atendidas. O valor do deslocamento não fica aqui: está em
+ * `PRECOS_ILHA.deslocamento` (`src/data/planos.ts`), e as páginas só
+ * avisam que pode haver acréscimo, combinado no atendimento (PAMP-324).
+ */
 export const REGIOES_ATENDIDAS = [
-  { nome: 'Fortaleza e Messejana', deslocamento: 60 },
-  { nome: 'Eusébio e Caucaia', deslocamento: 100 },
+  { nome: 'Fortaleza e Messejana' },
+  { nome: 'Eusébio e Caucaia' },
 ] as const
 
 export const WHATSAPP_NUMERO = '5585992803884'

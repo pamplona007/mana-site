@@ -5,13 +5,13 @@ import { CtaFinal } from '@/components/CtaFinal'
 import { Faq, type FaqItem } from '@/components/Faq'
 import { PlanosGrid } from '@/components/PlanosGrid'
 import { Section } from '@/components/Section'
-import { LINK_WHATSAPP, REGIOES_ATENDIDAS } from '@/data/empresa'
+import { LINK_WHATSAPP } from '@/data/empresa'
 import {
+  BEBIDA_LIVRE,
   CRIANCAS,
   DESCONTO_AVISTA,
   LIMITE_KM_DESLOCAMENTO,
   PARCELAS,
-  PRECOS_ILHA,
   PRECOS_PLANOS,
   SINAL_RESERVA,
   VALIDADE_HORAS,
@@ -47,7 +47,7 @@ const FAQ: readonly FaqItem[] = [
   },
   {
     pergunta: 'O deslocamento tem custo?',
-    resposta: `O deslocamento está incluso até ${LIMITE_KM_DESLOCAMENTO} km. ${REGIOES_ATENDIDAS.map((regiao) => `${regiao.nome} (${formatBRLNaoQuebra(regiao.deslocamento)})`).join(' e ')} têm cobrança à parte, uma vez por evento.`,
+    resposta: `O deslocamento está incluso até ${LIMITE_KM_DESLOCAMENTO} km. Quando há acréscimo, o valor é informado no atendimento pelo WhatsApp.`,
   },
   {
     pergunta: 'Por quanto tempo o orçamento vale?',
@@ -63,7 +63,7 @@ const FAQ: readonly FaqItem[] = [
   },
   {
     pergunta: 'A bebida está incluída?',
-    resposta: `No ${PREMIUM.nome} e no ${LIVRE_BEBIDA.nome}, a bebida é liberada à vontade e já está no plano. No ${LIVRE_SEM_BEBIDA.nome}, refrigerante e suco ficam à parte, cobrados por consumo. Na Ilha de pizzas, a bebida livre custa ${formatBRLNaoQuebra(PRECOS_ILHA.itens.bebidaLivrePorConvidado)} por convidado, com mínimo de ${PRECOS_ILHA.itens.bebidaLivreMinimoConvidados} convidados e piso de ${formatBRLNaoQuebra(PRECOS_ILHA.itens.bebidaLivreMinimo)}.`,
+    resposta: `No ${PREMIUM.nome} e no ${LIVRE_BEBIDA.nome}, a bebida é liberada à vontade e já está no plano. No ${LIVRE_SEM_BEBIDA.nome}, refrigerante e suco ficam à parte, cobrados por consumo. Na Ilha de pizzas, a bebida livre custa ${formatBRLNaoQuebra(BEBIDA_LIVRE.valorAteMinimo)} para ${BEBIDA_LIVRE.minimoConvidados} convidados e ${formatBRLNaoQuebra(BEBIDA_LIVRE.porConvidado)} por convidado a mais. O mínimo é de ${BEBIDA_LIVRE.minimoConvidados} convidados.`,
   },
 ]
 

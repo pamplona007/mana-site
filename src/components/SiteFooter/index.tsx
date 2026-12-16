@@ -67,7 +67,7 @@ export function SiteFooter() {
 
       <div className={styles.bottom}>
         <p>
-          © {new Date().getFullYear()} {EMPRESA.nome}. Todos os direitos reservados.
+          © {EMPRESA.nome}. Todos os direitos reservados.
         </p>
       </div>
     </footer>

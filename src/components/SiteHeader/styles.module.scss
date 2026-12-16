@@ -127,6 +127,11 @@
 
   .menuButton {
     display: inline-flex;
+
+    // Com o menu aberto, o fechar é o botão de dentro do diálogo.
+    &[aria-expanded='true'] {
+      visibility: hidden;
+    }
   }
 
   .backdrop {
@@ -178,6 +183,32 @@
       transform: translateY(0);
       pointer-events: auto;
       transition-delay: 0s;
+    }
+  }
+
+  .drawerTopo {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .fechar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid var(--coal-3);
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--cream);
+    cursor: pointer;
+    transition:
+      background-color var(--dur-fast) var(--ease-out),
+      border-color var(--dur-fast) var(--ease-out);
+
+    &:hover {
+      background: var(--coal-2);
     }
   }
 

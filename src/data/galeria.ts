@@ -28,3 +28,14 @@ export const FOTOS_GALERIA = [
     altura: 720,
   },
 ] as const
+
+/**
+ * Foto da galeria pelo arquivo em `public/images/`. Usada pelas outras seções
+ * (home) para que cada arquivo tenha uma única declaração de `alt`.
+ * Arquivo fora da galeria é erro de dados, não de tela.
+ */
+export function fotoPorArquivo(src: string) {
+  const foto = FOTOS_GALERIA.find((item) => item.src === src)
+  if (!foto) throw new Error(`Foto fora de src/data/galeria.ts: ${src}`)
+  return foto
+}

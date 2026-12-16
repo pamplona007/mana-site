@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { Section } from '@/components/Section'
 import { REGIOES_ATENDIDAS } from '@/data/empresa'
 import {
+  BEBIDA_LIVRE,
   CRIANCAS,
   DESCONTO_AVISTA,
   LIMITE_KM_DESLOCAMENTO,
@@ -50,12 +51,11 @@ const CONDICOES: readonly Condicao[] = [
     legenda: 'deslocamento incluso',
     detalhe: (
       <>
-        <span>Regiões com cobrança à parte, uma vez por evento:</span>
+        <span>Pode haver acréscimo de deslocamento, combinado no WhatsApp.</span>
         <ul className={styles.regioes}>
           {REGIOES_ATENDIDAS.map((regiao) => (
             <li key={regiao.nome} className={styles.regiao}>
-              <span>{regiao.nome}</span>
-              <strong className={styles.regiaoValor}>{formatBRL(regiao.deslocamento)}</strong>
+              {regiao.nome}
             </li>
           ))}
         </ul>
@@ -74,7 +74,7 @@ const CONDICOES: readonly Condicao[] = [
     rotulo: 'Bebida livre na Ilha de pizzas',
     figura: formatBRL(PRECOS_ILHA.itens.bebidaLivrePorConvidado),
     legenda: 'por convidado',
-    detalhe: `Mínimo de ${PRECOS_ILHA.itens.bebidaLivreMinimoConvidados} convidados e piso de ${formatBRLNaoQuebra(PRECOS_ILHA.itens.bebidaLivreMinimo)}. Nos planos de rodízio com bebida, ela já faz parte do plano.`,
+    detalhe: `${formatBRLNaoQuebra(BEBIDA_LIVRE.valorAteMinimo)} para ${BEBIDA_LIVRE.minimoConvidados} convidados e ${formatBRLNaoQuebra(BEBIDA_LIVRE.porConvidado)} por convidado a mais. O mínimo é de ${BEBIDA_LIVRE.minimoConvidados} convidados. Nos planos de rodízio com bebida, ela já faz parte do plano.`,
   },
   {
     id: 'entrada',

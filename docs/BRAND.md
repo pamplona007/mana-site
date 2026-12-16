@@ -83,7 +83,7 @@ Três famílias, e só três:
 
 1. **Entrada:** fade + `translateY(8px)`, 240ms ease-out, por elemento (não por seção — fade-up em tudo é tell de IA).
 2. **Estado de destaque:** borda wine engrossando 1px → 2px, `scale(1.00 → 1.02)`, glow, badge pulsando a cada 3s, 240ms.
-3. **Preço:** count-up de old → new em 300ms com `requestAnimationFrame` (hook `useTweenedValue`).
+3. **Preço:** count-up de old → new em 300ms com `requestAnimationFrame` (previsto, ainda não implementado: o hook `useTweenedValue` não existe no repo, e hoje o preço aparece direto).
 
 Sem parallax, sem scroll-scrub, sem "reveal on scroll". O site é uma vitrine de decisão, não uma narrativa.
 
@@ -93,7 +93,7 @@ Sem parallax, sem scroll-scrub, sem "reveal on scroll". O site é uma vitrine de
 
 - **pt-BR**, sempre. Sem exceção.
 - **Fome, não farmácia.** Descreva sabor, fermentação, textura, o momento. "Massa de longa maturação, fermentada à frio" vale mais que "qualidade premium".
-- **Direto.** Sem "venha experimentar nossasiqueimas". Fale do que a pessoa recebe.
+- **Direto.** Sem "venha experimentar nossas delícias". Fale do que a pessoa recebe.
 - **Sem superlativo vazio.** Nada de "experiência única", "sabor incomparável", "os melhores da cidade".
 - **Preço à vista e parcelado** sempre que houver preço. Desconto de 15% à vista no Pix.
 - **CTA é sempre o WhatsApp.** Uma ação primária por página.
