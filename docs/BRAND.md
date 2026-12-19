@@ -72,7 +72,7 @@ Regras:
 | Asset | Caminho | Observação |
 |---|---|---|
 | Logo "Maná — Rodízio em casa" | `public/logo-mana.png` | 737×488 PNG RGBA, fundo transparente. Amarelo/ocre + marrom, com a chama no "M". **Assinatura visual da marca — não recolorir, não distorcer, não aplicar filtro.** Alt: `Maná Pizzas & Eventos` (no rodapé) e `""` quando decorativo ao lado do nome (no header). |
-| Fotos de pizza | `public/images/pizza-artesao.jpg`, `pizza-premium.jpg`, `pizza-queijo.jpg` | Único material fotográfico real disponível. Usar com `next/image`. |
+| Fotos reais de massa, pizza e equipe | `public/images/` (26 arquivos, listados em `src/data/galeria.ts`) | 3 que já existiam e 23 aprovadas na curadoria do cliente (PAMP-336). Usar com `next/image` e o `alt` de `src/data/galeria.ts`. Nenhuma é foto de evento. |
 | Fontes | `public/fonts/*.woff2` | Fraunces e Inter, subsets latin. |
 
 **Faltam** (e não podem ser inventados): logo em SVG, favicon dedicado, fotos oficiais de evento, fotos dos itens dos pacotes, depoimentos. O favicon pode ser derivado da logo — cortar o monograma em PNG quadrado (não é invenção de conteúdo, é recorte do asset real).
