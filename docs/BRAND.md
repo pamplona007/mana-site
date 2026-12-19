@@ -54,10 +54,12 @@ Tokens em `src/styles/tokens.scss`. **Nunca escreva hex solto na UI** — use `v
 
 | Papel | Família | Pesos |
 |---|---|---|
-| Display (títulos, números, citações) | **Fraunces** | 400, 400 italic, 700, 700 italic |
-| Corpo e chrome | **Inter** | 400, 500, 600, 700 |
+| Display (títulos, números, citações) | **Fraunces** | 400, 400 itálico, 700 |
+| Corpo e chrome | **Inter** | 400, 600, 700 |
 
-Os `.woff2` estão em `public/fonts/` (herdados do app de Orçamentos) e declarados em `src/styles/fonts.scss`.
+Os `.woff2` estão em `public/fonts/` (herdados do app de Orçamentos) e são carregados com `next/font/local` em `src/app/layout.tsx`, com fallback de métricas ajustadas em `src/styles/global.scss`. Só entram os pesos que o site renderiza. Um peso fora da lista cai para o mais próximo, sem negrito sintético (Inter 500 vira 400). Fraunces 700 itálico não é carregado: se for usado, o navegador sintetiza o negrito a partir do itálico 400.
+
+**Limite conhecido (Android):** o fallback de métricas só casa com Times New Roman, Arial e Liberation, que existem em iOS, macOS, Windows e Linux, mas não no Android. Lá, a pilha cai na fonte de sistema (Noto Serif, Roboto) sem ajuste de métricas, e a troca pode deslocar o texto como antes da correção. Antes de dizer que o CLS de campo no Android melhorou, medir em aparelho real.
 
 Escala fluida em `src/styles/tokens.scss` (`--text-display-xl` … `--text-label`).
 
