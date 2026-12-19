@@ -14,7 +14,11 @@
 }
 
 .item[data-indice='2'] .frame {
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 3 / 4;
+}
+
+.item[data-indice='2'] .image {
+  object-position: 50% 20%;
 }
 
 .frame {
@@ -52,8 +56,11 @@
   }
 
   .item[data-indice='0'] .frame,
-  .item[data-indice='1'] .frame,
-  .item[data-indice='2'] .frame {
+  .item[data-indice='1'] .frame {
     aspect-ratio: 16 / 10;
+  }
+
+  .item[data-indice='2'] .frame {
+    aspect-ratio: 4 / 5;
   }
 }

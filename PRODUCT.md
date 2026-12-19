@@ -47,7 +47,7 @@ Sucesso = a pessoa entende em menos de um minuto o que a Maná oferece, quanto c
 
 **Deliberately undecided:**
 - Endereço completo, CNPJ e e-mail de contato — não informados até hoje
-- Galeria de fotos: hoje há 3 fotos de pizza; a marca não forneceu fotos oficiais dos eventos
+- Galeria de fotos: hoje há 26 fotos reais de massa, pizza e equipe (curadoria PAMP-336); a marca não forneceu fotos oficiais dos eventos
 
 ## Brand Commitments
 
@@ -60,7 +60,7 @@ Sucesso = a pessoa entende em menos de um minuto o que a Maná oferece, quanto c
 ## Evidence on Hand
 
 - App de orçamentos `mana-orcamentos` (Vercel, GitHub `pamplona007/mana-orcamentos`): é a origem operacional de cardápio, preços, regras e da identidade visual (paleta, Fraunces + Inter, logo)
-- Logo `logo-mana.png` e 3 fotos de pizza em `public/`
+- Logo `logo-mana.png` e 26 fotos reais em `public/images/` (3 originais e 23 aprovadas na curadoria)
 - Nenhuma foto oficial de evento, nenhum depoimento, nenhum número de clientes atendidos
 
 **Futuro trabalho NÃO pode fabricar:** depoimentos, número de clientes atendidos, ranking de sabores, tempo de mercado, prêmios, endereço, CNPJ. Tratar como ausência e não inventar — usar o campo "em breve" ou omitir.

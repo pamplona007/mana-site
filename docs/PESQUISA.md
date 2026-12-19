@@ -45,7 +45,7 @@ O site **espelha** o app de orçamentos. Se um preço mudar lá, muda aqui — e
 | Depoimentos de clientes | **Não existe.** Nenhuma seção de depoimento no epic 1 |
 | Número de clientes atendidos / anos de mercado / prêmios | **Não existe.** Não usar "referência em Fortaleza", "há X anos" |
 | Ranking de sabores mais pedidos | **Não existe.** O cardápio lista sabores, não um ranking |
-| Fotos oficiais de evento | Só existem 3 fotos de pizza. A galeria mostra isso, sem fingir ser maior |
+| Fotos oficiais de evento | Não existem. O material enviado tem 26 fotos de massa, pizza e equipe (PAMP-336), e nenhuma é de evento. A galeria mostra isso, sem fingir ser maior |
 | Estrutura de equipe, nomes, rostos | Não exibir |
 | depoimentos / cases de cliente no formato de "case" | Não exibir |
 
@@ -81,7 +81,7 @@ Itens que estavam pendentes e foram respondidos pelo Lucas. O que vai ao ar sai 
 2. Queremos um e-mail de contato além do WhatsApp (ex.: `contato@manarodizio.com.br`)?
 3. As fotos dos 3 pizzas podem ser usadas publicamente? São fotos próprias ou de banco/stock?
 4. Existe logo em SVG ou em alta resolução, e um favicon quadrado?
-5. Há mais fotos reais (da massa, do forno, de eventos) para a galeria?
+5. ~~Há mais fotos reais (da massa, do forno, de eventos) para a galeria?~~ **Respondida** (PAMP-336, 2026-12-18): vieram 23 fotos de massa, pizza e equipe, aprovadas na curadoria. O material não tem foto de evento.
 6. O cardápio do site deve ser o mesmo do app, ou o site mostra uma versão enxuta e o app a completa?
 7. O site deve exibir preços, ou só "consulte"? (Recomendação: exibir — transparência de preço converte nesse tipo de negócio local.)
 8. O fluxo de um evento com a Ilha inclui o cliente enviar a lista de convidados pelo WhatsApp? A página `/eventos` não publica essa etapa até a confirmação.
