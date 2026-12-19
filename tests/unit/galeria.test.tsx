@@ -40,6 +40,14 @@ describe('página galeria', () => {
     expect(screen.getAllByRole('figure')).toHaveLength(FOTOS_GALERIA.length)
   })
 
+  it('carrega as três fotos sem lazy: em 768 e 1440 px as três ficam acima da dobra', () => {
+    const { container } = render(<GaleriaPage />)
+
+    for (const img of Array.from(container.querySelectorAll('img'))) {
+      expect(img).not.toHaveAttribute('loading', 'lazy')
+    }
+  })
+
   it('usa o alt descritivo e a legenda de cada foto', () => {
     render(<GaleriaPage />)
 

@@ -1,6 +1,7 @@
 import { render, screen, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import HomePage, { metadata } from '@/app/page'
+import { FOTOS_GALERIA } from '@/data/galeria'
 import { EMPRESA } from '@/data/empresa'
 import { DESCONTO_AVISTA, PARCELAS, PLANOS, PRECOS_PLANOS } from '@/data/planos'
 import { formatBRL } from '@/utils/money'
@@ -67,12 +68,26 @@ describe('home', () => {
     }
   })
 
-  it('mostra apenas as três fotos reais, com alt descritivo', () => {
+  it('mostra apenas as três fotos reais, com o alt de src/data/galeria', () => {
     render(<HomePage />)
 
-    expect(screen.getByAltText(/Massa artesanal sendo aberta à mão/)).toBeInTheDocument()
-    expect(screen.getByAltText(/tomate, folhas verdes e presunto/)).toBeInTheDocument()
-    expect(screen.getByAltText(/queijo derretido ao ser levantada/)).toBeInTheDocument()
+    for (const foto of FOTOS_GALERIA) {
+      expect(screen.getAllByAltText(foto.alt).length).toBeGreaterThanOrEqual(1)
+    }
+  })
+
+  it('o hero e a faixa de fotos usam a mesma foto e o mesmo alt da galeria, sem declarar o arquivo de novo', () => {
+    const { container } = render(<HomePage />)
+
+    const fotoPremium = FOTOS_GALERIA.find((foto) => foto.src === '/images/pizza-premium.jpg')
+    expect(fotoPremium).toBeDefined()
+    const imagensPremium = Array.from(container.querySelectorAll('img')).filter(
+      (img) => img.getAttribute('src')?.includes('pizza-premium.jpg'),
+    )
+    expect(imagensPremium.length).toBeGreaterThanOrEqual(2)
+    for (const img of imagensPremium) {
+      expect(img).toHaveAttribute('alt', fotoPremium?.alt)
+    }
   })
 
   it('tem metadados próprios com título e descrição', () => {

@@ -36,10 +36,11 @@ export function formatPercent(fracao: number): string {
 /**
  * Valor à vista a partir do preço parcelado (de tabela) e do desconto.
  * A conta é feita em centavos inteiros para não herdar ponto flutuante,
- * e o meio-centavo arredonda para cima: 78,50 − 15% = 66,725 → R$ 66,73.
+ * e a fração de centavo arredonda para baixo, como decidido pelo Lucas em
+ * PAMP-324 (2026-12-11): 78,50 − 15% = 66,725 → R$ 66,72.
  */
 export function precoAvista(parcelado: number, desconto: number): number {
   const centavos = Math.round(parcelado * 100)
   const percentual = Math.round(desconto * 100)
-  return Math.round((centavos * (100 - percentual)) / 100) / 100
+  return Math.floor((centavos * (100 - percentual)) / 100) / 100
 }

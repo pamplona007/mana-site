@@ -5,6 +5,7 @@ import {
   CRIANCAS,
   DESCONTO_AVISTA,
   LIMITE_KM_DESLOCAMENTO,
+  PACOTES_ILHA,
   PARCELAS,
   PLANOS,
   PRECOS_ILHA,
@@ -28,10 +29,11 @@ describe('dados da empresa', () => {
     expect(LINK_WHATSAPP.startsWith('https://wa.me/')).toBe(true)
   })
 
-  it('lista regiões atendidas com deslocamento', () => {
+  it('lista regiões atendidas só pelo nome: o valor do deslocamento vive na tabela de preços', () => {
     expect(REGIOES_ATENDIDAS.length).toBeGreaterThan(0)
     for (const regiao of REGIOES_ATENDIDAS) {
-      expect(regiao.deslocamento).toBeGreaterThan(0)
+      expect(regiao.nome.length).toBeGreaterThan(0)
+      expect(regiao).not.toHaveProperty('deslocamento')
     }
   })
 })
@@ -73,10 +75,11 @@ describe('planos', () => {
     expect(PRECOS_ILHA.deslocamento.eusebio).toBe(100)
   })
 
-  it('as regiões atendidas repetem o deslocamento da tabela de preços', () => {
-    const [fortaleza, eusebio] = REGIOES_ATENDIDAS
-    expect(fortaleza?.deslocamento).toBe(PRECOS_ILHA.deslocamento.fortaleza)
-    expect(eusebio?.deslocamento).toBe(PRECOS_ILHA.deslocamento.eusebio)
+  it('cada valor vive uma vez só: os pacotes da Ilha não repetem o preço de PACOTES_ILHA', () => {
+    expect(PRECOS_ILHA).not.toHaveProperty('pacotes')
+    for (const pacote of PACOTES_ILHA) {
+      expect(pacote.preco).toBeGreaterThan(0)
+    }
   })
 
   it('mantém as condições de reserva confirmadas em docs/PESQUISA.md', () => {
@@ -110,10 +113,10 @@ describe('planos', () => {
     }
   })
 
-  it('só os rodízios têm preço "por pessoa"; pizzas por unidade não declaram unidade', () => {
+  it('cada plano declara a unidade do preço: rodízios por pessoa, pizzas por unidade por pizza', () => {
     for (const plano of PLANOS) {
       if (plano.id === 'unidade') {
-        expect(plano.unidadePreco).toBeUndefined()
+        expect(plano.unidadePreco).toBe('por pizza')
       } else {
         expect(plano.unidadePreco).toBe('por pessoa')
       }

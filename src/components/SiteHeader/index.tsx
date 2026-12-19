@@ -25,17 +25,21 @@ export function SiteHeader() {
   const pathname = usePathname()
   const [aberto, setAberto] = useState(false)
   const drawerRef = useRef<HTMLDivElement>(null)
+  const cabecalhoRef = useRef<HTMLElement>(null)
 
   useEffect(() => {
     if (!aberto) return
 
     const anterior = document.activeElement as HTMLElement | null
     const drawer = drawerRef.current
+    const header = cabecalhoRef.current
     const main = document.querySelector('main')
     const footer = document.querySelector('footer')
     const focaveis = drawer?.querySelectorAll<HTMLElement>(FOCAVEIS)
     focaveis?.[0]?.focus()
     document.body.style.overflow = 'hidden'
+    // aria-modal: tudo fora do diálogo fica inerte, inclusive o header e o botão de abrir.
+    if (header) header.inert = true
     if (main) main.inert = true
     if (footer) footer.inert = true
 
@@ -67,6 +71,7 @@ export function SiteHeader() {
     return () => {
       document.removeEventListener('keydown', aoTeclar)
       document.body.style.overflow = ''
+      if (header) header.inert = false
       if (main) main.inert = false
       if (footer) footer.inert = false
       anterior?.focus()
@@ -75,7 +80,7 @@ export function SiteHeader() {
 
   return (
     <>
-      <header className={styles.header}>
+      <header ref={cabecalhoRef} className={styles.header}>
         <Container size="wide" className={styles.inner}>
           <Link
             href="/"
@@ -133,6 +138,11 @@ export function SiteHeader() {
         aria-label="Menu de navegação"
         inert={!aberto}
       >
+        <div className={styles.drawerTopo}>
+          <button type="button" className={styles.fechar} aria-label="Fechar menu" onClick={() => setAberto(false)}>
+            <IconX size={22} stroke={1.8} aria-hidden />
+          </button>
+        </div>
         <nav aria-label="Navegação móvel">
           <ul className={styles.drawerList}>
             {LINKS.map((link) => (

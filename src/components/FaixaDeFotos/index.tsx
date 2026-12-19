@@ -1,21 +1,7 @@
 import Image from 'next/image'
 import { Section } from '@/components/Section'
+import { FOTOS_GALERIA } from '@/data/galeria'
 import styles from './styles.module.scss'
-
-const FOTOS = [
-  {
-    src: '/images/pizza-artesao.jpg',
-    alt: 'Massa artesanal sendo aberta à mão, com o forno ao fundo',
-  },
-  {
-    src: '/images/pizza-premium.jpg',
-    alt: 'Pizza com tomate, folhas verdes e presunto',
-  },
-  {
-    src: '/images/pizza-queijo.jpg',
-    alt: 'Fatia de pizza com queijo derretido ao ser levantada',
-  },
-] as const
 
 export function FaixaDeFotos() {
   return (
@@ -27,7 +13,7 @@ export function FaixaDeFotos() {
       descricao="As pizzas da Maná, como chegam à sua mesa."
     >
       <ul className={styles.strip}>
-        {FOTOS.map((foto, indice) => (
+        {FOTOS_GALERIA.map((foto, indice) => (
           <li key={foto.src} className={styles.item} data-indice={indice}>
             <div className={styles.frame}>
               <Image

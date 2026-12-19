@@ -1,5 +1,6 @@
 import { render, screen, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
+import EventosPage from '@/app/eventos/page'
 import PlanosPage, { metadata } from '@/app/planos/page'
 import sitemap from '@/app/sitemap'
 import { saboresPorCategoria, SABORES } from '@/data/cardapio'
@@ -29,6 +30,9 @@ function secao(id: string) {
   return elemento as HTMLElement
 }
 
+/** Redação da bebida livre na Ilha: soma, não piso (PAMP-324, 2026-12-11). */
+const FRASE_BEBIDA_LIVRE = 'R$ 300,00 para 20 convidados e R$ 8,00 por convidado a mais'
+
 describe('página de planos', () => {
   it('abre com um h1 que responde "quanto custa"', () => {
     render(<PlanosPage />)
@@ -50,7 +54,7 @@ describe('página de planos', () => {
     ['Rodízio Premium', 'premium', '117,60', '99,96'],
     ['Rodízio Livre com bebida', 'livreBebida', '66,00', '56,10'],
     ['Rodízio Livre sem bebida', 'livreSemBebida', '58,80', '49,98'],
-    ['Pizzas por unidade', 'unidade', '78,50', '66,73'],
+    ['Pizzas por unidade', 'unidade', '78,50', '66,72'],
   ] as const)('%s: preço parcelado e à vista (−15%%) corretos', (nome, id, parcelado, avista) => {
     render(<PlanosPage />)
     const card = cardDoPlano(nome)
@@ -65,13 +69,15 @@ describe('página de planos', () => {
     expect(precoAvista(PRECOS_PLANOS[id].parcelado, DESCONTO_AVISTA)).toBe(Number(avista.replace(',', '.')))
   })
 
-  it('indica "por pessoa" nos três rodízios e não no plano por unidade', () => {
+  it('indica a unidade do preço: "por pessoa" nos rodízios e "por pizza" no plano por unidade', () => {
     render(<PlanosPage />)
 
     for (const plano of PLANOS) {
       const card = cardDoPlano(plano.nome)
-      const unidade = within(card).queryAllByText('por pessoa')
-      expect(unidade).toHaveLength(plano.unidadePreco ? 1 : 0)
+      const porPessoa = plano.id === 'unidade' ? 0 : 1
+      const porPizza = plano.id === 'unidade' ? 1 : 0
+      expect(within(card).queryAllByText('por pessoa')).toHaveLength(porPessoa)
+      expect(within(card).queryAllByText('por pizza')).toHaveLength(porPizza)
     }
   })
 
@@ -125,27 +131,33 @@ describe('página de planos', () => {
 })
 
 describe('condições comerciais', () => {
-  it('traz o deslocamento com a redação da fonte: incluso até 25 km, regiões cobradas à parte', () => {
+  it('o deslocamento é só um aviso: incluso até 25 km e pode haver acréscimo, combinado no WhatsApp', () => {
     render(<PlanosPage />)
     const condicoes = secao('condicoes')
 
     expect(condicoes).toHaveTextContent(`${LIMITE_KM_DESLOCAMENTO} km`)
     expect(condicoes).toHaveTextContent(/deslocamento incluso/i)
-    expect(condicoes).toHaveTextContent(/cobrança à parte/i)
-    expect(condicoes).toHaveTextContent(/uma vez por evento/i)
-    expect(condicoes).not.toHaveTextContent(/cobrado uma vez por evento/i)
+    expect(condicoes).toHaveTextContent('Pode haver acréscimo de deslocamento, combinado no WhatsApp.')
   })
 
-  it('traz a taxa de cada região, dos dados', () => {
+  it('lista as regiões atendidas pelo nome, sem valor de deslocamento', () => {
     render(<PlanosPage />)
     const condicoes = secao('condicoes')
 
     for (const regiao of REGIOES_ATENDIDAS) {
-      expect(condicoes).toHaveTextContent(regiao.nome)
-      expect(condicoes).toHaveTextContent(formatBRL(regiao.deslocamento))
+      expect(within(condicoes).getByText(regiao.nome)).toBeInTheDocument()
     }
-    expect(condicoes).toHaveTextContent(formatBRL(PRECOS_ILHA.deslocamento.fortaleza))
-    expect(condicoes).toHaveTextContent(formatBRL(PRECOS_ILHA.deslocamento.eusebio))
+    expect(condicoes).not.toHaveTextContent(formatBRL(PRECOS_ILHA.deslocamento.fortaleza))
+    expect(condicoes).not.toHaveTextContent(formatBRL(PRECOS_ILHA.deslocamento.eusebio))
+  })
+
+  it('não publica nenhum valor de deslocamento na página, nem na FAQ', () => {
+    render(<PlanosPage />)
+
+    const pagina = document.body.textContent ?? ''
+    expect(pagina).not.toContain(formatBRL(PRECOS_ILHA.deslocamento.fortaleza))
+    expect(pagina).not.toContain(formatBRL(PRECOS_ILHA.deslocamento.eusebio))
+    expect(pagina).not.toMatch(/cobrança à parte/i)
   })
 
   it('traz a regra de crianças: 0–4 anos não pagam, 5–9 pagam metade', () => {
@@ -175,14 +187,25 @@ describe('condições comerciais', () => {
     expect(condicoes).toHaveTextContent(`${PARCELAS}×`)
   })
 
-  it('traz a bebida livre da Ilha: por convidado, mínimo de convidados e piso', () => {
+  it('traz a bebida livre da Ilha como soma: R$ 300,00 para 20 convidados e R$ 8,00 a mais, sem "piso"', () => {
     render(<PlanosPage />)
     const condicoes = secao('condicoes')
 
     expect(condicoes).toHaveTextContent(formatBRL(PRECOS_ILHA.itens.bebidaLivrePorConvidado))
     expect(condicoes).toHaveTextContent(`${PRECOS_ILHA.itens.bebidaLivreMinimoConvidados} convidados`)
-    expect(condicoes).toHaveTextContent(formatBRL(PRECOS_ILHA.itens.bebidaLivreMinimo))
+    expect(condicoes).toHaveTextContent(FRASE_BEBIDA_LIVRE)
     expect(condicoes).toHaveTextContent(/Ilha de pizzas/)
+    expect(condicoes).not.toHaveTextContent(/piso/i)
+  })
+
+  it('a bebida livre tem a mesma redação em /planos e em /eventos', () => {
+    const { unmount } = render(<PlanosPage />)
+    expect(secao('condicoes')).toHaveTextContent(FRASE_BEBIDA_LIVRE)
+    expect(secao('faq')).toHaveTextContent(FRASE_BEBIDA_LIVRE)
+    unmount()
+
+    render(<EventosPage />)
+    expect(secao('faq')).toHaveTextContent(FRASE_BEBIDA_LIVRE)
   })
 
   it('cita o adicional de entrada como item à parte, sem prometer que está incluído', () => {
@@ -220,12 +243,13 @@ describe('FAQ', () => {
     }
   })
 
-  it('responde o deslocamento como a fonte: incluso até 25 km, sem limitar a área atendida', () => {
+  it('responde o deslocamento com a redação de /contato e /eventos: incluso até 25 km, acréscimo no atendimento', () => {
     render(<PlanosPage />)
     const faq = secao('faq')
 
     expect(faq).toHaveTextContent(`incluso até ${LIMITE_KM_DESLOCAMENTO} km`)
-    expect(faq).toHaveTextContent(/têm cobrança à parte, uma vez por evento/i)
+    expect(faq).toHaveTextContent('Quando há acréscimo, o valor é informado no atendimento pelo WhatsApp.')
+    expect(faq).not.toHaveTextContent(/cobrança à parte/i)
     expect(faq).not.toHaveTextContent(/atendemos até/i)
   })
 
@@ -237,9 +261,9 @@ describe('FAQ', () => {
     expect(faq).toHaveTextContent(`${VALIDADE_HORAS} horas`)
     expect(faq).toHaveTextContent(formatPercent(SINAL_RESERVA))
     expect(faq).toHaveTextContent(formatPercent(DESCONTO_AVISTA))
-    expect(faq).toHaveTextContent(formatBRL(PRECOS_ILHA.deslocamento.fortaleza))
-    expect(faq).toHaveTextContent(formatBRL(PRECOS_ILHA.deslocamento.eusebio))
     expect(faq).toHaveTextContent(formatBRL(PRECOS_ILHA.itens.bebidaLivrePorConvidado))
+    expect(faq).toHaveTextContent(FRASE_BEBIDA_LIVRE)
+    expect(faq).not.toHaveTextContent(/piso/i)
   })
 
   it('todos os itens começam fechados e abrem pelo summary (teclado nativo)', () => {

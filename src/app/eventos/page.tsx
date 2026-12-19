@@ -41,7 +41,7 @@ const PILARES = [
   {
     Icone: IconPizza,
     titulo: 'Pizzas por unidade',
-    texto: `Cada pizza custa ${formatBRLNaoQuebra(PRECOS_ILHA.itens.pizza)}. Escolha os sabores no cardápio, incluindo os premium.`,
+    texto: `Cada pizza custa ${formatBRLNaoQuebra(PRECOS_ILHA.itens.pizza)}. Escolha os sabores no cardápio.`,
   },
   {
     Icone: IconTent,
@@ -100,9 +100,9 @@ const FAQ: readonly FaqItem[] = [
     pergunta: 'Posso escolher os sabores?',
     resposta: (
       <>
-        Sim. A Ilha usa as pizzas por unidade do{' '}
-        <Link href="/cardapio">cardápio completo</Link>, a{' '}
-        {formatBRLNaoQuebra(PRECOS_ILHA.itens.pizza)} cada.
+        Sim. Os sabores são combinados no atendimento pelo WhatsApp, a partir do{' '}
+        <Link href="/cardapio">cardápio</Link>. Cada pizza custa{' '}
+        {formatBRLNaoQuebra(PRECOS_ILHA.itens.pizza)}.
       </>
     ),
   },

@@ -2,8 +2,11 @@ import Image from 'next/image'
 import { Button } from '@/components/Button'
 import { Container } from '@/components/Container'
 import { Eyebrow } from '@/components/Eyebrow'
+import { fotoPorArquivo } from '@/data/galeria'
 import { EMPRESA, LINK_WHATSAPP } from '@/data/empresa'
 import styles from './styles.module.scss'
+
+const FOTO_DESTAQUE = fotoPorArquivo('/images/pizza-premium.jpg')
 
 export function HomeHero() {
   return (
@@ -32,8 +35,8 @@ export function HomeHero() {
         <figure className={styles.media}>
           <div className={styles.frame}>
             <Image
-              src="/images/pizza-premium.jpg"
-              alt="Pizza de massa de longa maturação servida pela Maná"
+              src={FOTO_DESTAQUE.src}
+              alt={FOTO_DESTAQUE.alt}
               fill
               preload
               sizes="(max-width: 900px) 100vw, 46vw"

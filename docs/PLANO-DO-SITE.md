@@ -44,7 +44,8 @@ O formulário de `/contato` **não envia nada**: ele monta a mensagem e abre o W
 | 4 | Planos e preços | Página `/planos` com os 4 planos, preço à vista (15% off) e parcelado (10x), condições, crianças, deslocamento, validade, sinal. |
 | 5 | Eventos e Ilha | Página `/eventos`: barraca, pizzas por unidade, equipe, bebida livre, área atendida. |
 | 6 | Sobre, galeria e contato | `/sobre`, `/galeria` e `/contato` (formulário → WhatsApp, FAQ, regiões). |
-| 7 | SEO, performance e portão final | Metadados por rota, OG image, `sitemap.xml` completo, `robots.txt`, Core Web Vitals, acessibilidade, revisão final. |
+| 7 | SEO, performance e acessibilidade | Metadados por rota, OG image, `sitemap.xml` completo, `robots.txt`, Core Web Vitals, acessibilidade nas 7 rotas. |
+| 8 | Portão final | Revisão do epic contra os critérios de aceite, validação no `main` e conferência do deploy (PAMP-323). |
 
 **Regra de estágio:** um estágio só começa quando o anterior está fechado de verdade (mergeado, com deploy verde). O agente pai (Mika) promove.
 

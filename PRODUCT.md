@@ -10,7 +10,7 @@ Next.js 16 (App Router) + React 19 + TypeScript strict, SCSS Modules (sem Tailwi
 
 ## Users
 
-**Primary:** pessoas que procurando rodízio de pizza em casa ou serviço de pizza para evento, na região de Fortaleza/CE. Chegam pelo Google, pelo Instagram (`@manarodizio`) ou por link compartilhado no WhatsApp.
+**Primary:** pessoas que procuram rodízio de pizza em casa ou serviço de pizza para evento, na região de Fortaleza/CE. Chegam pelo Google, pelo Instagram (`@manarodizio`) ou por link compartilhado no WhatsApp.
 
 **Secondary:** clientes que já conhecem a marca e voltam para consultar cardápio e preços antes de chamar no WhatsApp.
 
@@ -35,7 +35,7 @@ Sucesso = a pessoa entende em menos de um minuto o que a Maná oferece, quanto c
 
 **Confirmado:**
 - 4 planos de rodízio: Premium com bebida, Livre com bebida, Livre sem bebida, Pizzas por unidade
-- Preços de tabela: 117,60 / 66,00 / 58,80 / 78,50 por pessoa (parcelado em 10x); à vista, 15% menos
+- Preços de tabela: 117,60 / 66,00 / 58,80 por pessoa e 78,50 por pizza (parcelado em 10x); à vista, 15% menos (fração de centavo para baixo)
 - Cardápio com 35 sabores: 21 salgados, 6 doces, 8 premium
 - "Ilha de pizzas" — serviço de pizzas por unidade com estrutura de barraca para eventos (R$ 35/pizza)
 - Adicional de entrada R$ 350; cento extra de salgado R$ 75

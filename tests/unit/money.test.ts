@@ -40,9 +40,9 @@ describe('precoAvista', () => {
     expect(precoAvista(58.8, 0.15)).toBe(49.98)
   })
 
-  it('arredonda o centavo para cima no meio (78,50 − 15% = 66,725)', () => {
-    expect(precoAvista(78.5, 0.15)).toBe(66.73)
-    expect(formatBRL(precoAvista(78.5, 0.15))).toBe('R$ 66,73')
+  it('arredonda o meio-centavo para baixo (78,50 − 15% = 66,725 → 66,72), decisão do Lucas em PAMP-324', () => {
+    expect(precoAvista(78.5, 0.15)).toBe(66.72)
+    expect(formatBRL(precoAvista(78.5, 0.15))).toBe('R$ 66,72')
   })
 
   it('devolve o valor cheio sem desconto', () => {
