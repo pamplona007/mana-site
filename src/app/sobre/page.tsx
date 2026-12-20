@@ -4,9 +4,11 @@ import { metadataDaRota } from '@/app/seo'
 import { Button } from '@/components/Button'
 import { Card } from '@/components/Card'
 import { CtaFinal } from '@/components/CtaFinal'
+import { FotoComLegenda } from '@/components/FotoComLegenda'
 import { Section } from '@/components/Section'
 import { SABORES } from '@/data/cardapio'
 import { EMPRESA, REGIOES_ATENDIDAS } from '@/data/empresa'
+import { fotoPorArquivo } from '@/data/galeria'
 import styles from './styles.module.scss'
 
 export const metadata = metadataDaRota({
@@ -40,6 +42,11 @@ const FORMAS_DE_ATENDER = [
   },
 ] as const
 
+const FOTOS_DO_PREPARO = [
+  fotoPorArquivo('/images/pizza-artesao.jpg'),
+  fotoPorArquivo('/images/preparo-maos-molho-carne.jpg'),
+] as const
+
 export default function SobrePage() {
   return (
     <>
@@ -65,6 +72,21 @@ export default function SobrePage() {
             descanso que sustenta o sabor de cada pizza.
           </p>
         </div>
+      </Section>
+
+      <Section
+        id="preparo"
+        eyebrow="O preparo"
+        titulo="Feito à mão, com o forno aceso"
+        descricao="Fotos reais do preparo na Maná."
+      >
+        <ul className={styles.fotos}>
+          {FOTOS_DO_PREPARO.map((foto) => (
+            <li key={foto.src} className={styles.foto}>
+              <FotoComLegenda foto={foto} />
+            </li>
+          ))}
+        </ul>
       </Section>
 
       <Section id="o-que-faz" tom="profundo" eyebrow="O que a Maná faz" titulo="Como a Maná atende">

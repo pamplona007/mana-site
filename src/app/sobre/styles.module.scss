@@ -19,6 +19,16 @@
   color: var(--cream-dim);
 }
 
+.fotos {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+}
+
+.foto {
+  min-width: 0;
+}
+
 .formas {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -77,6 +87,10 @@
 }
 
 @media (min-width: 720px) {
+  .fotos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .formas {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
