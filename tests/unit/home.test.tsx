@@ -1,10 +1,11 @@
 import { render, screen, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import HomePage, { metadata } from '@/app/page'
-import { FOTOS_GALERIA } from '@/data/galeria'
+import { FOTOS_GALERIA, fotoPorArquivo } from '@/data/galeria'
 import { EMPRESA } from '@/data/empresa'
 import { DESCONTO_AVISTA, PARCELAS, PLANOS, PRECOS_PLANOS } from '@/data/planos'
 import { formatBRL } from '@/utils/money'
+import { FOTOS_APROVADAS } from './fotos-curadas-lista'
 
 describe('home', () => {
   it('abre com o hero editorial da marca', () => {
@@ -68,26 +69,31 @@ describe('home', () => {
     }
   })
 
-  it('mostra apenas as três fotos reais, com o alt de src/data/galeria', () => {
-    render(<HomePage />)
+  it('a faixa de fotos usa só fotos aprovadas na curadoria, com o alt de src/data/galeria', () => {
+    const { container } = render(<HomePage />)
 
-    for (const foto of FOTOS_GALERIA) {
-      expect(screen.getAllByAltText(foto.alt).length).toBeGreaterThanOrEqual(1)
+    const imagens = container.querySelectorAll('#fotos img')
+    expect(imagens).toHaveLength(3)
+
+    for (const imagem of imagens) {
+      const origem = decodeURIComponent(imagem.getAttribute('src') ?? '')
+      const aprovada = FOTOS_APROVADAS.find((arquivo) => origem.includes(`/images/${arquivo}`))
+      const foto = FOTOS_GALERIA.find((item) => origem.includes(item.src))
+
+      expect(aprovada, origem).toBeDefined()
+      expect(imagem, origem).toHaveAttribute('alt', foto?.alt)
     }
   })
 
-  it('o hero e a faixa de fotos usam a mesma foto e o mesmo alt da galeria, sem declarar o arquivo de novo', () => {
+  it('o hero usa a foto e o alt de src/data/galeria, sem declarar o arquivo de novo', () => {
     const { container } = render(<HomePage />)
 
-    const fotoPremium = FOTOS_GALERIA.find((foto) => foto.src === '/images/pizza-premium.jpg')
-    expect(fotoPremium).toBeDefined()
-    const imagensPremium = Array.from(container.querySelectorAll('img')).filter(
-      (img) => img.getAttribute('src')?.includes('pizza-premium.jpg'),
+    const destaque = fotoPorArquivo('/images/pizza-premium.jpg')
+    const imagensHero = Array.from(container.querySelectorAll('img')).filter((img) =>
+      img.getAttribute('src')?.includes('pizza-premium.jpg'),
     )
-    expect(imagensPremium.length).toBeGreaterThanOrEqual(2)
-    for (const img of imagensPremium) {
-      expect(img).toHaveAttribute('alt', fotoPremium?.alt)
-    }
+    expect(imagensHero).toHaveLength(1)
+    expect(imagensHero[0]).toHaveAttribute('alt', destaque.alt)
   })
 
   it('tem metadados próprios com título e descrição', () => {

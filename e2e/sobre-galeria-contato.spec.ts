@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { ABERTURA_WHATSAPP } from '../src/data/empresa'
+import { FOTOS_GALERIA } from '../src/data/galeria'
 
 const ROTAS = ['/sobre', '/galeria', '/contato'] as const
 
@@ -15,11 +16,11 @@ test('cada rota nova responde 200 e está no sitemap.xml', async ({ request }) =
   }
 })
 
-test('/galeria mostra só as três fotos reais, com alt descritivo', async ({ page }) => {
+test('/galeria mostra todas as fotos aprovadas, com alt descritivo', async ({ page }) => {
   await page.goto('/galeria')
 
   const fotos = page.getByRole('main').locator('img')
-  await expect(fotos).toHaveCount(3)
+  await expect(fotos).toHaveCount(FOTOS_GALERIA.length)
 
   for (const alt of await fotos.evaluateAll((imagens) => imagens.map((imagem) => imagem.getAttribute('alt')))) {
     expect(alt?.split(' ').length ?? 0).toBeGreaterThanOrEqual(6)
