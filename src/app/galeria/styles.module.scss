@@ -1,12 +1,31 @@
-/* Grade simples: as três fotos são 16:9, e cada quadro usa a proporção real do arquivo. */
-.grade {
+/* Primeira linha e colunas no mesmo bloco: o espaço entre elas é o das colunas (var(--space-6)), e não o da Section. */
+.conteudo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+/* Primeira linha: as três fotos de 16:9, em grade, para alinharem sem buracos. */
+.destaque {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-6) var(--space-5);
+  gap: var(--space-5);
+}
+
+/* Restante em colunas (alvenaria): cada foto mantém a proporção do arquivo, e nenhuma linha fica com buracos. */
+.grade {
+  columns: 1;
+  column-gap: var(--space-5);
 }
 
 .item {
+  break-inside: avoid;
+  margin-bottom: var(--space-6);
   min-width: 0;
+}
+
+.destaque .item {
+  margin-bottom: 0;
 }
 
 .figura {
@@ -49,13 +68,28 @@
 }
 
 @media (min-width: 720px) {
-  .grade {
+  .destaque {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .grade {
+    columns: 2;
+  }
+}
+
+/* Entre 720 e 1099 px a grade tem duas colunas: a terceira foto da primeira linha ocupa as duas. */
+@media (min-width: 720px) and (max-width: 1099px) {
+  .destaque .item:last-child {
+    grid-column: 1 / -1;
   }
 }
 
 @media (min-width: 1100px) {
-  .grade {
+  .destaque {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .grade {
+    columns: 3;
   }
 }

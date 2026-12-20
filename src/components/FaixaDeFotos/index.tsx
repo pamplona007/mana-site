@@ -1,7 +1,13 @@
 import Image from 'next/image'
 import { Section } from '@/components/Section'
-import { FOTOS_GALERIA } from '@/data/galeria'
+import { fotoPorArquivo } from '@/data/galeria'
 import styles from './styles.module.scss'
+
+const FOTOS = [
+  fotoPorArquivo('/images/preparo-maos-queijo-carne.jpg'),
+  fotoPorArquivo('/images/queijo-puxado-fatia.jpg'),
+  fotoPorArquivo('/images/atendente-sorriso-pizza-bandeja.jpg'),
+] as const
 
 export function FaixaDeFotos() {
   return (
@@ -13,7 +19,7 @@ export function FaixaDeFotos() {
       descricao="As pizzas da Maná, como chegam à sua mesa."
     >
       <ul className={styles.strip}>
-        {FOTOS_GALERIA.map((foto, indice) => (
+        {FOTOS.map((foto, indice) => (
           <li key={foto.src} className={styles.item} data-indice={indice}>
             <div className={styles.frame}>
               <Image

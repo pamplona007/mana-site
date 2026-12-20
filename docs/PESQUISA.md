@@ -45,8 +45,8 @@ O site **espelha** o app de orçamentos. Se um preço mudar lá, muda aqui — e
 | Depoimentos de clientes | **Não existe.** Nenhuma seção de depoimento no epic 1 |
 | Número de clientes atendidos / anos de mercado / prêmios | **Não existe.** Não usar "referência em Fortaleza", "há X anos" |
 | Ranking de sabores mais pedidos | **Não existe.** O cardápio lista sabores, não um ranking |
-| Fotos oficiais de evento | Só existem 3 fotos de pizza. A galeria mostra isso, sem fingir ser maior |
-| Estrutura de equipe, nomes, rostos | Não exibir |
+| Fotos oficiais de evento | Não existem. O material enviado tem 26 fotos de massa, pizza e equipe (PAMP-336), e nenhuma é de evento. A galeria mostra isso, sem fingir ser maior |
+| Estrutura de equipe, nomes, rostos | Não exibir. **Em revisão:** a galeria e a faixa da Home mostram rostos da equipe e da atendente, nas fotos do próprio cliente. Ver pergunta 12 |
 | depoimentos / cases de cliente no formato de "case" | Não exibir |
 
 Se uma página ficar curta por causa dessas lacunas, **ela fica curta**. Encher com texto genérico ("qualidade que você merece") é pior que uma página enxuta e verdadeira.
@@ -81,13 +81,14 @@ Itens que estavam pendentes e foram respondidos pelo Lucas. O que vai ao ar sai 
 2. Queremos um e-mail de contato além do WhatsApp (ex.: `contato@manarodizio.com.br`)?
 3. As fotos dos 3 pizzas podem ser usadas publicamente? São fotos próprias ou de banco/stock?
 4. Existe logo em SVG ou em alta resolução, e um favicon quadrado?
-5. Há mais fotos reais (da massa, do forno, de eventos) para a galeria?
+5. ~~Há mais fotos reais (da massa, do forno, de eventos) para a galeria?~~ **Respondida** (PAMP-336, 2026-12-18): vieram 23 fotos de massa, pizza e equipe, aprovadas na curadoria. O material não tem foto de evento.
 6. O cardápio do site deve ser o mesmo do app, ou o site mostra uma versão enxuta e o app a completa?
 7. O site deve exibir preços, ou só "consulte"? (Recomendação: exibir — transparência de preço converte nesse tipo de negócio local.)
 8. O fluxo de um evento com a Ilha inclui o cliente enviar a lista de convidados pelo WhatsApp? A página `/eventos` não publica essa etapa até a confirmação.
 9. ~~A bebida livre acima do mínimo é cobrada como piso ou como soma?~~ **Respondida** (Lucas, PAMP-324 e PAMP-313, 2026-12-11): soma. R$ 300,00 para 20 convidados e R$ 8,00 por convidado acima de 20.
 10. O mínimo de 20 convidados vale também para o rodízio em casa (Premium e Livre)? Hoje a `/planos` não fala em mínimo, e o formulário de `/contato` aceita a partir de 1 convidado (`src/schemas/contato.ts`).
 11. A Ilha de pizzas serve os sabores premium pelo mesmo R$ 35,00 por pizza? Hoje `/eventos` diz "Escolha os sabores no cardápio" e não afirma que os premium estão incluídos. Até a resposta, a página não promete isso.
+12. Rostos nas fotos do próprio cliente: a linha "Estrutura de equipe, nomes, rostos" diz "não exibir", mas a galeria mostra a equipe (IMGL2686 e IMGL2694, que você pediu porque "tem o time inteiro") e a faixa da Home mostra a atendente. Pode exibir rostos de equipe e de atendentes? Nomes e estrutura da equipe continuam fora?
 
 ## Como usar este documento
 
