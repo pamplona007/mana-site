@@ -1,0 +1,42 @@
+.figura {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+}
+
+.quadro {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  border: 1px solid var(--coal-3);
+  border-radius: var(--radius-lg);
+  background: var(--coal);
+}
+
+.quadro::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px var(--hairline-cream);
+  pointer-events: none;
+}
+
+.imagem {
+  object-fit: cover;
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+
+.legenda {
+  margin-top: var(--space-3);
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--cream-faint);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .quadro:hover .imagem {
+    transform: scale(1.03);
+  }
+}
