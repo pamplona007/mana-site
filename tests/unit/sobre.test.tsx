@@ -4,6 +4,13 @@ import SobrePage, { metadata } from '@/app/sobre/page'
 import sitemap from '@/app/sitemap'
 import { SABORES } from '@/data/cardapio'
 import { EMPRESA, LINK_WHATSAPP, REGIOES_ATENDIDAS } from '@/data/empresa'
+import { fotoPorArquivo } from '@/data/galeria'
+
+function secao(id: string) {
+  const elemento = document.getElementById(id)
+  expect(elemento).not.toBeNull()
+  return elemento as HTMLElement
+}
 
 describe('página sobre', () => {
   it('abre com o título da marca e a tagline oficial', () => {
@@ -53,10 +60,40 @@ describe('página sobre', () => {
     )
   })
 
-  it('não usa imagem, porque o material fotográfico fica na galeria', () => {
+  it('mostra duas fotos reais do preparo, com o alt e a legenda da galeria', () => {
+    render(<SobrePage />)
+
+    const preparo = secao('preparo')
+    const fotos = [
+      fotoPorArquivo('/images/pizza-artesao.jpg'),
+      fotoPorArquivo('/images/preparo-maos-molho-carne.jpg'),
+    ]
+
+    expect(within(preparo).getAllByRole('img')).toHaveLength(fotos.length)
+    for (const foto of fotos) {
+      expect(within(preparo).getByRole('img', { name: foto.alt })).toBeInTheDocument()
+      expect(within(preparo).getByText(foto.legenda)).toBeInTheDocument()
+    }
+  })
+
+  it('as únicas imagens da página são do preparo, sem foto de equipe ou atendente até a pergunta 12 de PESQUISA.md', () => {
     const { container } = render(<SobrePage />)
 
-    expect(container.querySelectorAll('img')).toHaveLength(0)
+    const fontes = Array.from(container.querySelectorAll('img')).map((imagem) =>
+      decodeURIComponent(imagem.getAttribute('src') ?? ''),
+    )
+    expect(fontes).toHaveLength(2)
+    for (const fonte of fontes) {
+      expect(fonte).not.toMatch(/equipe|atendente/)
+    }
+  })
+
+  it('a seção do preparo só mostra as fotos, sem link nem botão', () => {
+    render(<SobrePage />)
+
+    const preparo = secao('preparo')
+    expect(within(preparo).queryAllByRole('link')).toHaveLength(0)
+    expect(within(preparo).queryAllByRole('button')).toHaveLength(0)
   })
 
   it('termina com um único CTA primário para o WhatsApp', () => {
