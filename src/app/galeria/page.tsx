@@ -7,10 +7,41 @@ import styles from './styles.module.scss'
 
 export const metadata = metadataDaRota({
   caminho: '/galeria',
-  titulo: 'Galeria: a massa e as pizzas da Maná',
+  titulo: 'Galeria: a massa, as pizzas e a equipe da Maná',
   descricao:
-    'Fotos da massa e das pizzas da Maná Pizzas & Eventos. Por enquanto, a galeria não tem fotos de eventos.',
+    'Fotos da massa, das pizzas e da equipe da Maná Pizzas & Eventos. Por enquanto, a galeria não tem fotos de eventos.',
 })
+
+const DESTAQUE = FOTOS_GALERIA.filter((foto) => foto.destaque)
+const DEMAIS = FOTOS_GALERIA.filter((foto) => !foto.destaque)
+
+type ItemGaleriaProps = {
+  foto: (typeof FOTOS_GALERIA)[number]
+  preload: boolean
+}
+
+function ItemGaleria({ foto, preload }: ItemGaleriaProps) {
+  // loading="eager" gera <link rel="preload"> no servidor, assim como a prop preload. Por isso cada foto
+  // prioritária tem link, e não só a primeira. Ver tests/unit/galeria.test.tsx.
+  return (
+    <li className={styles.item}>
+      <figure className={styles.figura}>
+        <div className={styles.quadro} style={{ aspectRatio: `${foto.largura} / ${foto.altura}` }}>
+          <Image
+            src={foto.src}
+            alt={foto.alt}
+            fill
+            preload={preload}
+            loading={!preload && foto.prioridade ? 'eager' : undefined}
+            sizes="(max-width: 720px) 100vw, (max-width: 1100px) 50vw, 33vw"
+            className={styles.imagem}
+          />
+        </div>
+        <figcaption className={styles.legenda}>{foto.legenda}</figcaption>
+      </figure>
+    </li>
+  )
+}
 
 export default function GaleriaPage() {
   return (
@@ -20,29 +51,23 @@ export default function GaleriaPage() {
         nivelTitulo={1}
         eyebrow="Galeria"
         titulo="A massa e a mesa, em fotos."
-        descricao="A galeria mostra a massa e as pizzas da casa. Fotos de eventos ainda não temos, então elas não aparecem aqui."
+        descricao="A galeria mostra a massa, as pizzas e a equipe da casa. Fotos de eventos ainda não temos, então elas não aparecem aqui."
       />
 
       <Section id="fotos">
-        <ul className={styles.grade}>
-          {FOTOS_GALERIA.map((foto) => (
-            <li key={foto.src} className={styles.item}>
-              <figure className={styles.figura}>
-                <div className={styles.quadro} style={{ aspectRatio: `${foto.largura} / ${foto.altura}` }}>
-                  <Image
-                    src={foto.src}
-                    alt={foto.alt}
-                    fill
-                    preload
-                    sizes="(max-width: 720px) 100vw, (max-width: 1100px) 50vw, 33vw"
-                    className={styles.imagem}
-                  />
-                </div>
-                <figcaption className={styles.legenda}>{foto.legenda}</figcaption>
-              </figure>
-            </li>
-          ))}
-        </ul>
+        <div className={styles.conteudo}>
+          <ul className={styles.destaque}>
+            {DESTAQUE.map((foto, indice) => (
+              <ItemGaleria key={foto.src} foto={foto} preload={indice === 0} />
+            ))}
+          </ul>
+
+          <ul className={styles.grade}>
+            {DEMAIS.map((foto) => (
+              <ItemGaleria key={foto.src} foto={foto} preload={false} />
+            ))}
+          </ul>
+        </div>
       </Section>
 
       <CtaFinal />
