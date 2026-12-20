@@ -3,6 +3,13 @@
   flex-wrap: wrap;
   gap: var(--space-3);
   margin: 0;
+
+  // No celular, três colunas fixas: a altura do hero não depende de quebra de linha.
+  @media (max-width: 640px) {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-2);
+  }
 }
 
 .stat {
@@ -13,6 +20,16 @@
   border: 1px solid var(--coal-3);
   border-radius: var(--radius-pill);
   background: var(--coal);
+
+  @media (max-width: 640px) {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-1);
+    padding: var(--space-3) var(--space-2);
+    border-radius: var(--radius-lg);
+    text-align: center;
+  }
 }
 
 .statRotulo {

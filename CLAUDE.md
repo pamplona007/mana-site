@@ -50,7 +50,7 @@ src/
 ├── components/    # reutilizáveis: uma pasta por componente (index.tsx + styles.module.scss)
 ├── data/          # dados do negócio — fonte única de verdade (empresa, cardápio, planos, galeria)
 ├── schemas/       # validação de formulários (Zod), um arquivo por formulário
-├── styles/        # tokens.scss, fonts.scss, global.scss
+├── styles/        # tokens.scss, global.scss
 └── utils/         # domínio puro: moeda, slugs, formatação
 tests/unit/        # Vitest
 e2e/               # Playwright
